@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 const User = ({ folder, removeUser }) => {
   function refreshPage() {
     window.location.reload(false);
@@ -7,18 +5,26 @@ const User = ({ folder, removeUser }) => {
   return (
     <div>
       <div className="user-container">
-        <Link>
-          <div className="user">
-            {folder.account.avatar && (
-              <img
-                className="user-image"
-                src={folder.account.avatar.secure_url}
-                alt={folder.product_name}
-              />
-            )}
-            <span>{folder.account.username}</span>
+        <div className="user">
+          {folder.account.avatar && (
+            <img
+              className="user-image"
+              src={folder.account.avatar.secure_url}
+              alt={folder.product_name}
+            />
+          )}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              paddingTop: "30px",
+            }}
+          >
+            <span>{`${folder.account.username}`}</span>
+            <br />
+            <span>{folder.userType === "User" ? "Customer" : "Admin"}</span>
           </div>
-        </Link>
+        </div>
       </div>
       <div
         style={{

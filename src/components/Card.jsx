@@ -4,6 +4,7 @@ const Card = ({ folder, removeData }) => {
   function refreshPage() {
     window.location.reload(false);
   }
+
   return (
     <div>
       <div className="user-container">

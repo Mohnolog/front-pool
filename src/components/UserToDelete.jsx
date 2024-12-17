@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 const UserToDelete = ({ data, removeUser, setUser, navigate }) => {
   // function refreshPage() {
   //   window.location.reload(false);
@@ -7,18 +5,16 @@ const UserToDelete = ({ data, removeUser, setUser, navigate }) => {
   return (
     <div>
       <div className="user-container">
-        <Link>
-          <div className="user">
-            {data.account.avatar && (
-              <img
-                className="user-image"
-                src={data.account.avatar.secure_url}
-                alt={data.product_name}
-              />
-            )}
-            <span>{data.account.username}</span>
-          </div>
-        </Link>
+        <div className="user">
+          {data.account.avatar && (
+            <img
+              className="user-image"
+              src={data.account.avatar.secure_url}
+              alt={data.product_name}
+            />
+          )}
+          <span>{data.account.username}</span>
+        </div>
       </div>
       <div
         style={{
