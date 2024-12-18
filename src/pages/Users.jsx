@@ -20,7 +20,7 @@ const GetAllUsers = ({ token, url }) => {
             "Content-Type": "application/json",
           },
         });
-        console.log(response.data.data);
+        // console.log(response.data.data);
 
         if (response.data.data) {
           setData(response.data.data);
