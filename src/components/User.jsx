@@ -1,7 +1,37 @@
-const User = ({ folder, removeUser }) => {
+import axios from "axios";
+
+const User = ({ folder, url, token, setUser, navigate }) => {
   function refreshPage() {
     window.location.reload(false);
   }
+  const removeUser = async (id) => {
+    try {
+      const response = await axios.delete(`${url}/user/delete/${id}`);
+      console.log(folder);
+
+      if (token === folder.token) {
+        if (response) {
+          refreshPage();
+          alert(response.data.message);
+          setUser(null);
+          navigate("/");
+          console.log("utilisateur auto supprimé");
+        } else {
+          alert("Error");
+        }
+      } else {
+        if (response) {
+          refreshPage();
+          alert(response.data.message);
+          console.log("utilisateur tier supprimé");
+        } else {
+          alert("Error");
+        }
+      }
+    } catch (error) {
+      console.log("Food page - catch >", error.response);
+    }
+  };
   return (
     <div>
       <div className="user-container">
@@ -38,7 +68,7 @@ const User = ({ folder, removeUser }) => {
         <button
           onClick={(e) => {
             e.preventDefault();
-            removeUser(folder._id), refreshPage();
+            removeUser(folder._id);
           }}
           className="cursor"
         >

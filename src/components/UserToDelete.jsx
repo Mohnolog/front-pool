@@ -1,7 +1,4 @@
-const UserToDelete = ({ data, removeUser, setUser, navigate }) => {
-  // function refreshPage() {
-  //   window.location.reload(false);
-  // }
+const UserToDelete = ({ data, removeUser }) => {
   return (
     <div>
       <div className="user-container">
@@ -28,10 +25,7 @@ const UserToDelete = ({ data, removeUser, setUser, navigate }) => {
         <button
           onClick={(e) => {
             e.preventDefault();
-            removeUser(data._id),
-              // refreshPage();
-              setUser(null);
-            navigate("/");
+            removeUser(data._id);
           }}
           className="cursor"
         >

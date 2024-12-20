@@ -1,10 +1,12 @@
-import { useNavigate, useParams, Link } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import UserToDelete from "../components/UserToDelete";
 
-const UserDeleteSelf = ({ token, url, setUser }) => {
-  // console.log(token);
+const UserDeleteSelf = ({ token, url, setUser, userType }) => {
+  // function refreshPage() {
+  //   window.location.reload(false);
+  // }
 
   const { id } = useParams();
 
@@ -30,13 +32,13 @@ const UserDeleteSelf = ({ token, url, setUser }) => {
         } else {
           alert("une erreur est survenue, veuillez réessayer.");
         }
-        setIsLoading(false);
       } catch (error) {
         if (error.response.status === 401 || error.response.status === 400) {
           console.log("catch >>", error.response);
         }
         console.log(error.message);
       }
+      setIsLoading(false);
     };
 
     fetchData();
@@ -44,22 +46,12 @@ const UserDeleteSelf = ({ token, url, setUser }) => {
 
   const removeUser = async (id) => {
     try {
-      const response = await axios.delete(
-        `${url}/user/delete/${id}`
-        //   , {
-        //   headers: {
-        //     Authorization: "Bearer " + token,
-        //     //send formData with axios make this headers EXPLICIT !
-        //     "Content-Type": "application/json",
-        //   },
-        // }
-      );
+      const response = await axios.delete(`${url}/user/delete/${id}`);
 
       if (response) {
-        console.log(response);
+        // refreshPage();
         alert(response.data.message);
         setUser(null);
-        setIsLoading(false);
         navigate("/");
       } else {
         alert("Error");
@@ -73,7 +65,7 @@ const UserDeleteSelf = ({ token, url, setUser }) => {
     <main>
       <p>Loading...</p>
     </main>
-  ) : token === data.token ? (
+  ) : userType === "Admin" || token === data.token ? (
     <div className="wrapper">
       <UserToDelete
         token={token}
@@ -84,17 +76,7 @@ const UserDeleteSelf = ({ token, url, setUser }) => {
         setIsLoading={setIsLoading}
       />
     </div>
-  ) : (
-    <div className="homeContainer">
-      <h2>Pour accéder aux données: </h2>
-      <Link className="homeLinks" to={"/login"}>
-        Si vous avez déjà un compte veuillez vous connecter
-      </Link>
-      <Link className="homeLinks" to={"/signup"}>
-        Ou créer un compte
-      </Link>
-    </div>
-  );
+  ) : null;
 };
 
 export default UserDeleteSelf;

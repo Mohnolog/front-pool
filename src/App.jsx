@@ -182,7 +182,7 @@ function App() {
               <LimitedAccess isLoading={isLoading} token={token} url={url} />
             }
           />
-          <Route
+          {/* <Route
             path="/users"
             element={
               <GetAllUsers
@@ -194,7 +194,7 @@ function App() {
                 url={url}
               />
             }
-          />
+          /> */}
           <Route
             path="/user/:id"
             element={

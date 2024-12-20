@@ -4,6 +4,9 @@ import axios from "axios";
 import Card from "../components/Card";
 
 const LimitedAccess = ({ token, url }) => {
+  function refreshPage() {
+    window.location.reload(false);
+  }
   const navigate = useNavigate();
 
   const [data, setData] = useState([]);
@@ -11,21 +14,29 @@ const LimitedAccess = ({ token, url }) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      setIsLoading(true);
-      const response = await axios.get(`${url}/collections`, {
-        headers: {
-          Authorization: "Bearer " + token,
-          //send formData with axios make this headers EXPLICIT !
-          "Content-Type": "application/json",
-        },
-      });
+      // setIsLoading(true);
+      try {
+        const response = await axios.get(`${url}/collections`, {
+          headers: {
+            Authorization: "Bearer " + token,
+            //send formData with axios make this headers EXPLICIT !
+            "Content-Type": "application/json",
+          },
+        });
 
-      if (response.data.collection) {
-        setData(response.data.collection);
-      } else {
-        alert("une erreur est survenue, veuillez réessayer.");
-        navigate("/");
+        if (response.data.collection) {
+          setData(response.data.collection);
+        } else {
+          alert("une erreur est survenue, veuillez réessayer.");
+          navigate("/");
+        }
+      } catch (error) {
+        if (error.response.status === 401 || error.response.status === 400) {
+          console.log("catch >>", error.response);
+        }
+        console.log(error.message);
       }
+
       setIsLoading(false);
     };
     fetchData();
@@ -33,10 +44,11 @@ const LimitedAccess = ({ token, url }) => {
 
   const removeData = async (id) => {
     try {
-      const { data } = await axios.delete(`${url}/excess/delete/${id}`);
+      const response = await axios.delete(`${url}/excess/delete/${id}`);
 
-      if (data) {
-        alert(data.message);
+      if (response.data) {
+        refreshPage();
+        alert(response.data.message);
       } else {
         alert("Error");
       }

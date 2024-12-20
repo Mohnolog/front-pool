@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
 const Card = ({ folder, removeData }) => {
-  function refreshPage() {
-    window.location.reload(false);
-  }
+  // function refreshPage() {
+  //   window.location.reload(false);
+  // }
 
   return (
     <div>
@@ -52,7 +52,8 @@ const Card = ({ folder, removeData }) => {
         <button
           onClick={(e) => {
             e.preventDefault();
-            removeData(folder._id), refreshPage();
+            removeData(folder._id);
+            // , refreshPage();
           }}
           className="cursor"
         >
