@@ -77,6 +77,7 @@ const Collection = ({ token, url }) => {
         token={token}
         weight={data.collection.weight}
         freeAllowance={data.collection.freeAllowance}
+        url={url}
       />
     </div>
   ) : (

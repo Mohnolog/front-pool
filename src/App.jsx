@@ -182,19 +182,6 @@ function App() {
               <LimitedAccess isLoading={isLoading} token={token} url={url} />
             }
           />
-          {/* <Route
-            path="/users"
-            element={
-              <GetAllUsers
-                isLoading={isLoading}
-                token={token}
-                setUserData={setUserData}
-                userType={userType}
-                setUser={setUser}
-                url={url}
-              />
-            }
-          /> */}
           <Route
             path="/user/:id"
             element={
