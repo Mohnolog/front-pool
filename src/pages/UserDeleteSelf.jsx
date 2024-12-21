@@ -48,7 +48,7 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
     try {
       const response = await axios.delete(`${url}/user/delete/${id}`);
 
-      if (response) {
+      if (response.data) {
         refreshPage();
         alert(response.data.message);
         setUser(null);
