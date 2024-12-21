@@ -4,9 +4,9 @@ import axios from "axios";
 import UserToDelete from "../components/UserToDelete";
 
 const UserDeleteSelf = ({ token, url, setUser, userType }) => {
-  // function refreshPage() {
-  //   window.location.reload(false);
-  // }
+  function refreshPage() {
+    window.location.reload(false);
+  }
 
   const { id } = useParams();
 
@@ -49,7 +49,7 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
       const response = await axios.delete(`${url}/user/delete/${id}`);
 
       if (response) {
-        // refreshPage();
+        refreshPage();
         alert(response.data.message);
         setUser(null);
         navigate("/");
