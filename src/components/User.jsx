@@ -10,7 +10,7 @@ const User = ({ folder, url, token, setUser, navigate }) => {
       console.log(folder);
 
       if (token === folder.token) {
-        if (response) {
+        if (response.data) {
           refreshPage();
           alert(response.data.message);
           setUser(null);
@@ -20,7 +20,7 @@ const User = ({ folder, url, token, setUser, navigate }) => {
           alert("Error");
         }
       } else {
-        if (response) {
+        if (response.data) {
           refreshPage();
           alert(response.data.message);
           console.log("utilisateur tier supprimé");
