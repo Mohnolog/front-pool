@@ -5,7 +5,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 
 import axios from "axios";
 
-const Update = ({ token, weight, freeAllowance, userType }) => {
+const Update = ({ token, weight, freeAllowance, userType, url }) => {
   // Recupération du params pour l'utiliser dans la requête est récupérer les dernières informations à jour de l'offre
   const { id } = useParams();
   // const { reset } = useForm();
@@ -68,16 +68,12 @@ const Update = ({ token, weight, freeAllowance, userType }) => {
         },
       };
 
-      const { data } = await axios.put(
-        `http://localhost:3000/excess/update/${id}`,
-        body,
-        {
-          headers: {
-            Authorization: "Bearer " + token,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const { data } = await axios.put(`${url}/excess/update/${id}`, body, {
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+      });
 
       if (data._id) {
         setA("");

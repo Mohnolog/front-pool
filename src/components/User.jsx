@@ -24,6 +24,7 @@ const User = ({ folder, url, token, setUser, navigate }) => {
           refreshPage();
           alert(response.data.message);
           console.log("utilisateur tier supprimé");
+          navigate("/users");
         } else {
           alert("Error");
         }
@@ -69,6 +70,7 @@ const User = ({ folder, url, token, setUser, navigate }) => {
           onClick={(e) => {
             e.preventDefault();
             removeUser(folder._id);
+            refreshPage();
           }}
           className="cursor"
         >
