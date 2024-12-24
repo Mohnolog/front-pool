@@ -173,9 +173,7 @@ const Signup = ({ setUser, setUserData, url }) => {
           placeholder="Email"
           required
         />
-        {errorMessage && (
-          <p style={{ color: "red" }}>{JSON.stringify.errorMessage}</p>
-        )}
+        {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
         <label htmlFor="password">Your Password :</label>
         <input
           id="password"
