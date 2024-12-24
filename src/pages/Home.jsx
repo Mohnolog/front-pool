@@ -52,7 +52,7 @@ const Home = ({ token, url }) => {
         alert("Error");
       }
     } catch (error) {
-      console.log("Food page - catch >", error.response);
+      console.log("Home page - catch >", error.response);
     }
   };
 

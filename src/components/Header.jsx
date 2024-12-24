@@ -36,7 +36,7 @@ const Header = ({ setUser, token, userType, setUserData }) => {
           </NavLink>
           {userType === "Admin" && (
             <Link to="/users" className={token ? "button" : "hidden"}>
-              User Delete
+              Users
             </Link>
           )}
         </nav>

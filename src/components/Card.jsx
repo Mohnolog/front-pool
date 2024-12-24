@@ -53,7 +53,6 @@ const Card = ({ folder, removeData }) => {
           onClick={(e) => {
             e.preventDefault();
             removeData(folder._id);
-            // , refreshPage();
           }}
           className="cursor"
         >

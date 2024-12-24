@@ -7,7 +7,8 @@ const User = ({ folder, url, token, setUser, navigate }) => {
   const removeUser = async (id) => {
     try {
       const response = await axios.delete(`${url}/user/delete/${id}`);
-      console.log(folder);
+
+      console.log(response.data);
 
       if (token === folder.token) {
         if (response.data) {
@@ -23,14 +24,13 @@ const User = ({ folder, url, token, setUser, navigate }) => {
         if (response.data) {
           refreshPage();
           alert(response.data.message);
-          console.log("utilisateur tier supprimé");
-          navigate("/users");
+          console.log("utilisateur tiers supprimé");
         } else {
           alert("Error");
         }
       }
     } catch (error) {
-      console.log("Food page - catch >", error.response);
+      console.log("User page - catch >", error.response);
     }
   };
   return (
@@ -41,7 +41,7 @@ const User = ({ folder, url, token, setUser, navigate }) => {
             <img
               className="user-image"
               src={folder.account.avatar.secure_url}
-              alt={folder.product_name}
+              alt={folder.resource_type}
             />
           )}
           <div
@@ -70,7 +70,6 @@ const User = ({ folder, url, token, setUser, navigate }) => {
           onClick={(e) => {
             e.preventDefault();
             removeUser(folder._id);
-            refreshPage();
           }}
           className="cursor"
         >

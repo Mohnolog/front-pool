@@ -57,7 +57,7 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
         alert("Error");
       }
     } catch (error) {
-      console.log("Food page - catch >", error.response);
+      console.log("User page - catch >", error.response);
     }
   };
 

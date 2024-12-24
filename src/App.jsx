@@ -23,7 +23,7 @@ function App() {
   const url = import.meta.env.VITE_REACT_APP_BASE_URL;
 
   const [token, setToken] = useState(Cookies.get("token") || null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [userType, setUserType] = useState(
     localStorage.getItem("userType") || ""
   );
@@ -49,6 +49,7 @@ function App() {
 
   useEffect(() => {
     const fetchData = async () => {
+      setIsLoading(true);
       try {
         const response = await axios.get(`${url}/`);
         console.log(response.data);
