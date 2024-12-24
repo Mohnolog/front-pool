@@ -1,22 +1,31 @@
 import axios from "axios";
 
-const User = ({ folder, url, setUser, navigate }) => {
+const User = ({ folder, url, token, setUser, navigate }) => {
   function refreshPage() {
     window.location.reload(false);
   }
   const removeUser = async (id) => {
     try {
       const response = await axios.delete(`${url}/user/delete/${id}`);
-      console.log(response.data);
 
-      if (response.data) {
-        refreshPage();
-        alert(response.data.message);
-        setUser(null);
-        navigate("/");
-        console.log("utilisateur auto supprimé");
+      if (token === folder.token) {
+        if (response.data) {
+          refreshPage();
+          alert(response.data.message);
+          setUser(null);
+          navigate("/");
+          console.log("utilisateur auto supprimé");
+        } else {
+          alert("Error");
+        }
       } else {
-        alert("Error");
+        if (response.data) {
+          refreshPage();
+          alert(response.data.message);
+          console.log("utilisateur tiers supprimé");
+        } else {
+          alert("Error");
+        }
       }
     } catch (error) {
       console.log("User page - catch >", error.response);
