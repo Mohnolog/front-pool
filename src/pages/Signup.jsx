@@ -106,9 +106,11 @@ const Signup = ({ setUser, setUserData, url }) => {
               <h2>Secret Key</h2>
             </label>
             <input
-              type="text"
+              type="password"
               placeholder="Secret Key"
-              onChange={(e) => setSecretKey(e.target.value)}
+              onChange={(e) => {
+                setSecretKey(e.target.value);
+              }}
             />
           </div>
         ) : null}
