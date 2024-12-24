@@ -15,8 +15,8 @@ const Signup = ({ setUser, setUserData, url }) => {
   const [confirm, setConfirm] = useState("");
   const [errorPassword, setErrorPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [file, setFile] = useState({});
-  const [preview, setPreview] = useState("");
+  // const [file, setFile] = useState({});
+  // const [preview, setPreview] = useState("");
 
   const navigate = useNavigate();
 
@@ -28,7 +28,7 @@ const Signup = ({ setUser, setUserData, url }) => {
       } else {
         e.preventDefault();
         const formData = new FormData();
-        formData.append("avatar", file);
+        // formData.append("avatar", file);
         formData.append("email", email);
         formData.append("username", username);
         formData.append("password", password);
@@ -59,6 +59,7 @@ const Signup = ({ setUser, setUserData, url }) => {
       }
     } catch (error) {
       setErrorMessage(error?.response?.data?.message || error.message);
+      console.log(error.response.data.message);
     }
   };
 
@@ -115,7 +116,7 @@ const Signup = ({ setUser, setUserData, url }) => {
         <button className="cross" onClick={() => navigate("/")}>
           X
         </button>
-        {preview ? (
+        {/* {preview ? (
           <div className="dashed-preview-image">
             <img src={preview} alt="pré-visualisation" />
             <div
@@ -145,7 +146,7 @@ const Signup = ({ setUser, setUserData, url }) => {
               />
             </div>
           </div>
-        )}
+        )} */}
         <br />
         <label htmlFor="name">Your name :</label>
         <input
@@ -170,7 +171,9 @@ const Signup = ({ setUser, setUserData, url }) => {
           placeholder="Email"
           required
         />
-        {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
+        {errorMessage && (
+          <p style={{ color: "red" }}>{JSON.stringify.errorMessage}</p>
+        )}
         <label htmlFor="password">Your Password :</label>
         <input
           id="password"
