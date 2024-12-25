@@ -5,12 +5,13 @@ body {
 header {
   height: 100px;
   padding-bottom: 30px;
+  padding-right: 10px;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 header img {
   height: 100%;
-  padding-top: 10px;
+  /* padding-top: 10px; */
 }
 header nav {
   display: flex;
@@ -24,19 +25,30 @@ header nav {
   background-color: lightblue;
 }
 
-.wrapper {
+/*.wrapper {
   padding-bottom: 30px;
   position: absolute;
-  /* top: calc(100% - 100px); */
   width: 100vw;
   height: calc(100% - 100px);
   display: flex;
   flex-wrap: wrap;
-  /* align-items: center;
+  align-items: center;
   justify-content: center;
-  flex-direction: column; */
+  flex-direction: column;
   background-color: rgba(54, 53, 53, 0.275);
   gap: 15px;
+}*/
+.wrapper {
+  max-width: 1135px;
+  margin: 0 auto;
+  padding: 10px 10px;
+}
+.display-item {
+  width: 100%;
+  margin: auto;
+  border-radius: 50px;
+  box-shadow: 0px 0px 10px #00000015;
+  animation: fadeIn 1s;
 }
 .user-container {
   padding-bottom: 30px;
@@ -280,3 +292,18 @@ header nav {
   padding-bottom: 2px;
   border-bottom: 2px solid #49557e;
 }
+
+/* @media (min-width: 576px) and (max-width: 768px) {
+  .wrapper {
+    max-width: 1135px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .display-item {
+    width: 100%;
+    margin: auto;
+    border-radius: 50px;
+    box-shadow: 0px 0px 10px #00000015;
+    animation: fadeIn 1s;
+  }
+} */

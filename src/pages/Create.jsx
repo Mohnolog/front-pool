@@ -89,7 +89,7 @@ const Create = ({ token, userType, url }) => {
 
   return token ? (
     <div
-      className="signup-container"
+      className="display-item"
       onClick={() => {
         if (userType === "Admin") {
           navigate("/");
@@ -107,8 +107,15 @@ const Create = ({ token, userType, url }) => {
           e.stopPropagation();
         }}
       >
-        <div style={{ display: "flex", gap: "100px" }}>
-          <div>
+        <div
+          style={{
+            display: "flex",
+            // gap: "30px",
+            margin: "10px",
+            width: "100%",
+          }}
+        >
+          <div style={{ flex: "1" }}>
             <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>WEIGHT</h2>
             <div>
               <label htmlFor="a">YBag 1</label>
@@ -249,7 +256,7 @@ const Create = ({ token, userType, url }) => {
               />
             </div>
           </div>
-          <div>
+          <div style={{ flex: "1" }}>
             <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>
               FREE ALLOWANCE
             </h2>

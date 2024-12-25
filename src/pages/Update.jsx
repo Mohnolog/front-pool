@@ -119,7 +119,7 @@ const Update = ({ token, weight, freeAllowance, userType, url }) => {
   };
 
   return token ? (
-    <div className="signup-container">
+    <div className="display-item">
       <form
         onSubmit={handleSubmit}
         className="signup-form"
@@ -127,10 +127,19 @@ const Update = ({ token, weight, freeAllowance, userType, url }) => {
           e.stopPropagation();
         }}
       >
+        <br />
+        <br />
         <h2>Update Quantity</h2>
 
-        <div style={{ display: "flex", gap: "100px", margin: "10px" }}>
-          <div>
+        <div
+          style={{
+            display: "flex",
+            // gap: "30px",
+            margin: "10px",
+            width: "100%",
+          }}
+        >
+          <div style={{ flex: "1" }}>
             <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>WEIGHT</h2>
             <div>
               <label htmlFor="a">YBag 01</label>
@@ -291,7 +300,7 @@ const Update = ({ token, weight, freeAllowance, userType, url }) => {
               />
             </div>
           </div>
-          <div>
+          <div style={{ flex: "1" }}>
             <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>
               FREE ALLOWANCE
             </h2>

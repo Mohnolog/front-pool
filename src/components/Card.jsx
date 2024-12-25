@@ -6,7 +6,7 @@ const Card = ({ folder, removeData }) => {
   // }
 
   return (
-    <div>
+    <div className="display-list">
       <div className="user-container">
         <Link
           className="product-container"

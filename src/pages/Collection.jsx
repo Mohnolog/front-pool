@@ -37,42 +37,42 @@ const Collection = ({ token, url }) => {
       <p>Loading...</p>
     </main>
   ) : token ? (
-    <div className="signup-form">
-      <Link to={`/excess/update/${data.collection._id}`}>
-        <div className="product-container">
-          <div className="user">
-            {data.collection.owner.account.avatar && (
-              <img
-                className="user-image"
-                src={data.collection.owner.account.avatar.secure_url}
-                alt={data.collection.owner.account.avatar.resource_type}
-              />
-            )}
-            <span>{data.collection.owner.account.username}</span>
-          </div>
+    <div className="wrapper">
+      {/* <Link to={`/excess/update/${data.collection._id}`}> */}
+      <div className="product-container">
+        <div className="user">
+          {data.collection.owner.account.avatar && (
+            <img
+              className="user-image"
+              src={data.collection.owner.account.avatar.secure_url}
+              alt={data.collection.owner.account.avatar.resource_type}
+            />
+          )}
+          <span>{data.collection.owner.account.username}</span>
+        </div>
+        <div>
+          {/* <img src={folder.product_image.secure_url} alt={folder.product_name} /> */}
+          <p> weightExcess: {data.collection.weightExcess}</p>
+          <span>price: {data.collection.price} €</span>
+          <p> yBags: {data.collection.yBags}</p>
           <div>
-            {/* <img src={folder.product_image.secure_url} alt={folder.product_name} /> */}
-            <p> weightExcess: {data.collection.weightExcess}</p>
-            <span>price: {data.collection.price} €</span>
-            <p> yBags: {data.collection.yBags}</p>
-            <div>
-              {data.collection.weight ? (
-                <div>
-                  <span>weight= {data.collection.weight}</span>
-                </div>
-              ) : null}
-
-              <p> jBags: {data.collection.jBags}</p>
-            </div>
-
-            {data.collection.freeAllowance ? (
+            {data.collection.weight ? (
               <div>
-                <span>freeAllowance= {data.collection.freeAllowance}</span>
+                <span>weight= {data.collection.weight}</span>
               </div>
             ) : null}
+
+            <p> jBags: {data.collection.jBags}</p>
           </div>
+
+          {data.collection.freeAllowance ? (
+            <div>
+              <span>freeAllowance= {data.collection.freeAllowance}</span>
+            </div>
+          ) : null}
         </div>
-      </Link>
+      </div>
+      {/* </Link> */}
       <Update
         token={token}
         weight={data.collection.weight}
