@@ -89,7 +89,7 @@ const Create = ({ token, userType, url }) => {
 
   return token ? (
     <div
-      className="display-item"
+      className="wrapper"
       onClick={() => {
         if (userType === "Admin") {
           navigate("/");
@@ -98,7 +98,7 @@ const Create = ({ token, userType, url }) => {
         }
       }}
     >
-      <h2>Envoi des chiffres</h2>
+      <h2>Enter weight</h2>
 
       <form
         onSubmit={handleSubmit}
@@ -111,7 +111,7 @@ const Create = ({ token, userType, url }) => {
           style={{
             display: "flex",
             // gap: "30px",
-            margin: "10px",
+            // margin: "10px",
             width: "100%",
           }}
         >

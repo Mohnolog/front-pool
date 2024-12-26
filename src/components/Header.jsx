@@ -26,10 +26,10 @@ const Header = ({ setUser, token, userType, setUserData }) => {
             }}
             className="button"
           >
-            Se déconnecter
+            Logout
           </button>
           <NavLink to={"/excess/create"} className="button">
-            Effectuer un cumul bagages
+            Create Pool
           </NavLink>
           <NavLink to={"/limited"} className="button">
             User Collections
@@ -43,10 +43,10 @@ const Header = ({ setUser, token, userType, setUserData }) => {
       ) : (
         <nav className="nav">
           <NavLink to={"/signup"} className="button">
-            S'inscrire
+            Signup
           </NavLink>
           <NavLink to={"/login"} className="button">
-            Se connecter
+            Login
           </NavLink>
         </nav>
       )}

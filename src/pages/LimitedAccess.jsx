@@ -79,12 +79,12 @@ const LimitedAccess = ({ token, url }) => {
     </div>
   ) : (
     <div className="homeContainer">
-      <h2>Pour accéder aux données: </h2>
+      <h2>To access data </h2>
       <Link className="homeLinks" to={"/login"}>
-        Si vous avez déjà un compte veuillez vous connecter
+        Login Page
       </Link>
       <Link className="homeLinks" to={"/signup"}>
-        Ou créer un compte
+        Sign Up Page
       </Link>
     </div>
   );

@@ -5,9 +5,11 @@ body {
 header {
   height: 100px;
   padding-bottom: 30px;
-  padding-right: 10px;
+  /* padding-right: 10px; */
   display: flex;
   justify-content: space-around;
+  /* flex-wrap: wrap; */
+  max-width: 1135px;
 }
 header img {
   height: 100%;
@@ -17,27 +19,15 @@ header nav {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  gap: 10px;
-  padding-right: 10px;
+  /* gap: 10px; */
+  /* padding-right: 10px; */
 }
 .button {
   max-width: fit-content;
   background-color: lightblue;
+  border: 2px solid #111;
 }
 
-/*.wrapper {
-  padding-bottom: 30px;
-  position: absolute;
-  width: 100vw;
-  height: calc(100% - 100px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  background-color: rgba(54, 53, 53, 0.275);
-  gap: 15px;
-}*/
 .wrapper {
   max-width: 1135px;
   margin: 0 auto;
@@ -293,17 +283,36 @@ header nav {
   border-bottom: 2px solid #49557e;
 }
 
-/* @media (min-width: 576px) and (max-width: 768px) {
+@media (min-width: 576px) /*and (max-width: 768px) */ {
+  /* header {
+    height: 100px;
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: flex-start;
+  }
   .wrapper {
-    max-width: 1135px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
+    padding-bottom: 30px;
+    position: absolute;
+    width: 100vw;
+    height: calc(100% - 100px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgba(54, 53, 53, 0.275);
+    gap: 15px;
+  } */
   .display-item {
-    width: 100%;
-    margin: auto;
-    border-radius: 50px;
-    box-shadow: 0px 0px 10px #00000015;
-    animation: fadeIn 1s;
+    position: absolute;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgba(54, 53, 53, 0.275);
+    gap: 15px;
   }
-} */
+}

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import Update from "./Update";
 
-const Collection = ({ token, url }) => {
+const Collection = ({ token, url, userType }) => {
   const { id } = useParams();
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(token ? true : false);
@@ -39,7 +39,7 @@ const Collection = ({ token, url }) => {
   ) : token ? (
     <div className="wrapper">
       {/* <Link to={`/excess/update/${data.collection._id}`}> */}
-      <div className="product-container">
+      <div className="user-container">
         <div className="user">
           {data.collection.owner.account.avatar && (
             <img
@@ -58,7 +58,7 @@ const Collection = ({ token, url }) => {
           <div>
             {data.collection.weight ? (
               <div>
-                <span>weight= {data.collection.weight}</span>
+                <span>weight: {`${data.collection.weight}`}</span>
               </div>
             ) : null}
 
@@ -67,7 +67,7 @@ const Collection = ({ token, url }) => {
 
           {data.collection.freeAllowance ? (
             <div>
-              <span>freeAllowance= {data.collection.freeAllowance}</span>
+              <span>freeAllowance= {`${data.collection.freeAllowance}`}</span>
             </div>
           ) : null}
         </div>
@@ -78,16 +78,17 @@ const Collection = ({ token, url }) => {
         weight={data.collection.weight}
         freeAllowance={data.collection.freeAllowance}
         url={url}
+        userType={userType}
       />
     </div>
   ) : (
     <div className="homeContainer">
-      <h2>Pour accéder aux données: </h2>
+      <h2>To access data: </h2>
       <Link className="homeLinks" to={"/login"}>
-        Si vous avez déjà un compte veuillez vous connecter
+        Login Page
       </Link>
       <Link className="homeLinks" to={"/signup"}>
-        Ou créer un compte
+        Signup Page
       </Link>
     </div>
   );
