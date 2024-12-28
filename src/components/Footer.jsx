@@ -1,3 +1,4 @@
+import mail from "../assets/mail.jpg";
 const Footer = ({ isLoading, token }) => {
   return isLoading ? (
     <main>
@@ -6,7 +7,7 @@ const Footer = ({ isLoading, token }) => {
   ) : token ? (
     <footer>
       <div className="image">
-        <img src="../src/assets/mail.jpg" alt="email-image" />
+        <img src={mail} alt="email-image" />
       </div>
       <div className="button">
         <p>
