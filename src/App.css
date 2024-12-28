@@ -266,6 +266,18 @@ header nav {
   top: -34px;
   color: #7b7b7b;
   cursor: pointer;
+  .image {
+    margin-top: 50px 0px;
+    /* border: 1px solid red; */
+  }
+  .image img {
+    width: 20px;
+    height: 20px;
+    /* margin: 5px; */
+    object-fit: cover;
+    border-radius: 20px;
+    /* display: block; */
+  }
 }
 .redBorder {
   border: red solid 1px;
@@ -281,6 +293,28 @@ header nav {
 .navbar .active {
   padding-bottom: 2px;
   border-bottom: 2px solid #49557e;
+}
+
+.image {
+  margin-top: 50px 0px;
+  /* border: 1px solid red; */
+}
+.image img {
+  width: 25px;
+  height: 25px;
+  margin: 5px;
+  object-fit: cover;
+  border-radius: 20px;
+  /* display: block; */
+}
+
+footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
 }
 
 @media (min-width: 576px) /*and (max-width: 768px) */ {

@@ -1,17 +1,17 @@
 const Footer = () => {
   return (
-    <div>
-      {" "}
-      <h2>Contactez-moi</h2>
-      <div>
-        <img src="img/mail.jpg" alt="" />
+    <footer>
+      <div className="image">
+        <img src="../src/assets/mail.jpg" alt="email-image" />
+      </div>
+      <div className="button">
         <p>
           <a href="mailto:zamoh@orange.fr" target="_blank">
-            Par mail
+            Contact me
           </a>
         </p>
       </div>
-    </div>
+    </footer>
   );
 };
 

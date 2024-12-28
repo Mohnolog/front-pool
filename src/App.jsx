@@ -18,6 +18,7 @@ import LimitedAccess from "./pages/LimitedAccess";
 // import DeleteUserAndHisCollections from "./pages/UserDelete";
 import GetAllUsers from "./pages/Users";
 import UserDeleteSelf from "./pages/UserDeleteSelf";
+import Footer from "./components/Footer";
 
 function App() {
   const url = import.meta.env.VITE_REACT_APP_BASE_URL;
@@ -236,6 +237,7 @@ function App() {
           />
         </Routes>
       )}
+      <Footer />
     </Router>
   );
 }
