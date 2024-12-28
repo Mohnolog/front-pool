@@ -237,7 +237,7 @@ function App() {
           />
         </Routes>
       )}
-      <Footer />
+      <Footer isLoading={isLoading} token={token} />
     </Router>
   );
 }

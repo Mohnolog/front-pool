@@ -1,5 +1,9 @@
-const Footer = () => {
-  return (
+const Footer = ({ isLoading, token }) => {
+  return isLoading ? (
+    <main>
+      <p>Loading...</p>
+    </main>
+  ) : token ? (
     <footer>
       <div className="image">
         <img src="../src/assets/mail.jpg" alt="email-image" />
@@ -12,7 +16,7 @@ const Footer = () => {
         </p>
       </div>
     </footer>
-  );
+  ) : null;
 };
 
 export default Footer;
