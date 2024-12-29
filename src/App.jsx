@@ -19,6 +19,7 @@ import LimitedAccess from "./pages/LimitedAccess";
 import GetAllUsers from "./pages/Users";
 import UserDeleteSelf from "./pages/UserDeleteSelf";
 import Footer from "./components/Footer";
+import Help from "./pages/Help";
 
 function App() {
   const url = import.meta.env.VITE_REACT_APP_BASE_URL;
@@ -92,12 +93,23 @@ function App() {
         userType={userType}
       />
 
-      {userType === "Admin" ? (
+      {userType === "Admin" || !userType ? (
         <Routes>
           <Route
             path="/"
             element={
               <Home
+                isLoading={isLoading}
+                token={token}
+                setUserData={setUserData}
+                url={url}
+              />
+            }
+          />
+          <Route
+            path="/help"
+            element={
+              <Help
                 isLoading={isLoading}
                 token={token}
                 setUserData={setUserData}
@@ -182,6 +194,17 @@ function App() {
             path="/limited"
             element={
               <LimitedAccess isLoading={isLoading} token={token} url={url} />
+            }
+          />
+          <Route
+            path="/help"
+            element={
+              <Help
+                isLoading={isLoading}
+                token={token}
+                setUserData={setUserData}
+                url={url}
+              />
             }
           />
           <Route

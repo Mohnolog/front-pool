@@ -12,7 +12,7 @@ const Footer = ({ isLoading, token }) => {
       <div className="button">
         <p>
           <a href="mailto:zamoh@orange.fr" target="_blank">
-            Contact me
+            Contact us
           </a>
         </p>
       </div>

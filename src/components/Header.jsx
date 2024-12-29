@@ -34,6 +34,9 @@ const Header = ({ setUser, token, userType, setUserData }) => {
           <NavLink to={"/limited"} className="button">
             User Collections
           </NavLink>
+          <NavLink to={"/help"} className="button">
+            About this project
+          </NavLink>
           {userType === "Admin" && (
             <Link to="/users" className={token ? "button" : "hidden"}>
               Users
@@ -47,6 +50,9 @@ const Header = ({ setUser, token, userType, setUserData }) => {
           </NavLink>
           <NavLink to={"/login"} className="button">
             Login
+          </NavLink>
+          <NavLink to={"/help"} className="button">
+            About this project
           </NavLink>
         </nav>
       )}
