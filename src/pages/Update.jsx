@@ -1,11 +1,14 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate /*useNavigate*/ } from "react-router-dom";
 // import { useForm } from "react-hook-form";
 
 import axios from "axios";
 
-const Update = ({ token, weight, freeAllowance, userType, url }) => {
+const Update = ({ token, weight, freeAllowance, /*userType,*/ url }) => {
+  function refreshPage() {
+    window.location.reload(false);
+  }
   // Recupération du params pour l'utiliser dans la requête est récupérer les dernières informations à jour de l'offre
   const { id } = useParams();
   // const { reset } = useForm();
@@ -34,7 +37,7 @@ const Update = ({ token, weight, freeAllowance, userType, url }) => {
   const [t, setT] = useState("");
   const [u, setU] = useState("");
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     try {
@@ -100,11 +103,13 @@ const Update = ({ token, weight, freeAllowance, userType, url }) => {
         // redirection vers la collection
         // navigate(`/collection/${data._id}`);
 
-        if (userType === "Admin") {
-          navigate("/");
-        } else {
-          navigate("/limited");
-        }
+        // if (userType === "Admin") {
+        //   navigate("/");
+        // } else {
+        //   navigate("/limited");
+        // }
+        refreshPage();
+        // navigate(`/collection/${data._id}`);
       } else {
         alert("Une erreur est survenue, veuillez réessayer");
       }

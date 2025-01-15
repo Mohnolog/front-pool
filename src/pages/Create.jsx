@@ -3,6 +3,9 @@ import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const Create = ({ token, userType, url }) => {
+  // function refreshPage() {
+  //   window.location.reload(false);
+  // }
   const [isLoading, setIsLoading] = useState(false);
   const [a, setA] = useState("");
   const [b, setB] = useState("");
@@ -66,14 +69,15 @@ const Create = ({ token, userType, url }) => {
         },
       });
 
-      // console.log(response.headers);
-
       if (response.data._id) {
-        if (userType === "Admin") {
-          navigate("/");
-        } else {
-          navigate("/limited");
-        }
+        console.log(response.data._id);
+        // if (userType === "Admin") {
+        //   navigate("/");
+        // } else {
+        //   navigate("/limited");
+        // }
+        // refreshPage();
+        navigate(`/collection/${response.data._id}`);
       } else {
         alert("Une erreur est survenue, veuillez réessayer");
       }

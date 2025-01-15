@@ -40,7 +40,8 @@ const Card = ({ folder, removeData }) => {
           key={folder._id}
         >
           {/* <img src={folder.product_image.secure_url} alt={folder.product_name} /> */}
-          <span>price: {folder.price} €</span>
+          <span>{folder.date}</span>
+          <h1>price: {folder.price} €</h1>
           <span> yBags: {folder.yBags}</span>
           <span> weightExcess: {folder.weightExcess}</span>
           {/* {<span>{`weight: ${folder.weight}`}</span>} */}

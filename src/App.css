@@ -337,6 +337,9 @@ footer {
     background-color: rgba(54, 53, 53, 0.275);
     gap: 15px;
   } */
+  h1 {
+    font-weight: bold;
+  }
   .display-item {
     position: absolute;
     top: 0;

@@ -52,8 +52,9 @@ const Collection = ({ token, url, userType }) => {
         </div>
         <div>
           {/* <img src={folder.product_image.secure_url} alt={folder.product_name} /> */}
+          <span>date: {data.collection.date}</span>
           <p> weightExcess: {data.collection.weightExcess}</p>
-          <span>price: {data.collection.price} €</span>
+          <h1>price: {data.collection.price} €</h1>
           <p> yBags: {data.collection.yBags}</p>
           <div>
             {data.collection.weight ? (
