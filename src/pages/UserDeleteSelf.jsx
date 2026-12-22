@@ -3,11 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import UserToDelete from "../components/UserToDelete";
 
-const UserDeleteSelf = ({ token, url, setUser, userType }) => {
-  function refreshPage() {
-    window.location.reload(false);
-  }
-
+const UserDeleteSelf = ({ token, url, setUser, setUserData, userType }) => {
   const { id } = useParams();
 
   const navigate = useNavigate();
@@ -32,7 +28,7 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
           setData(response.data.data);
           setCurrentUserId(response.data.currentUserId);
         } else {
-          alert("une erreur est survenue, veuillez réessayer.");
+          alert("Une erreur est survenue, veuillez réessayer.");
         }
       } catch (error) {
         if (error.response?.status === 401 || error.response?.status === 400) {
@@ -53,24 +49,33 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
       });
 
       if (response.data) {
-        refreshPage();
         alert(response.data.message);
-        setUser(null);
-        navigate("/");
+        if (id === currentUserId) {
+          // Compte supprimé par son propriétaire : on le déconnecte
+          setUser(null);
+          setUserData("");
+          navigate("/");
+        } else {
+          navigate("/users");
+        }
       } else {
-        alert("Error");
+        alert("Une erreur est survenue, veuillez réessayer.");
       }
     } catch (error) {
+      alert(
+        error.response?.data?.message ||
+          "Une erreur est survenue, veuillez réessayer."
+      );
       console.log("User page - catch >", error.response);
     }
   };
 
   return isLoading ? (
     <main>
-      <p>Loading...</p>
+      <p>Chargement…</p>
     </main>
   ) : data?._id && (userType === "Admin" || data._id === currentUserId) ? (
-    <div className="wrapper">
+    <div className="wrapper cards">
       <UserToDelete
         token={token}
         removeUser={removeUser}
@@ -80,7 +85,9 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
         setIsLoading={setIsLoading}
       />
     </div>
-  ) : null;
+  ) : (
+    <p className="empty">Compte introuvable.</p>
+  );
 };
 
 export default UserDeleteSelf;

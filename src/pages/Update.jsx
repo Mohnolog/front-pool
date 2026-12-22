@@ -113,354 +113,393 @@ const Update = ({ token, weight, freeAllowance, /*userType,*/ url }) => {
       } else {
         alert("Une erreur est survenue, veuillez réessayer");
       }
-      setIsLoading(false);
     } catch (error) {
       alert(
         error?.response?.data?.message ||
           "Une erreur est survenue, veuillez réessayer"
       );
       console.log(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return token ? (
-    <div className="wrapper">
+    <div>
       <form
         onSubmit={handleSubmit}
-        className="signup-form"
+        className="signup-form bags-form"
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        <br />
-        <br />
-        <h2>Update Quantity</h2>
+        <h2>Modifier les poids</h2>
 
-        <div>
-          <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>WEIGHT</h2>
+        <div className="bags-grid">
           <div>
-            <label htmlFor="a">YBag 01</label>
+            <h2>Franchise 23 kg</h2>
+            <div>
+              <label htmlFor="a">YBag 01</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="a"
+                name="a"
+                value={a}
+                placeholder={weight[0]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setA(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="b">YBag 02</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="b"
+                name="b"
+                value={b}
+                placeholder={weight[1]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setB(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <label htmlFor="c">YBag 03</label>
             <input
               type="number"
-              id="a"
-              name="a"
-              value={a}
-              placeholder={weight[0]}
+              min="0"
+              max="32"
+              id="c"
+              name="c"
+              value={c}
+              placeholder={weight[2]}
               onChange={(event) => {
                 const value = event.target.value;
                 if (value) {
-                  setA(Number(value));
+                  setC(Number(value));
                 }
               }}
             />
+            <div>
+              <label htmlFor="d">YBag 04</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="d"
+                name="d"
+                value={d}
+                placeholder={weight[3]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setD(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="e">YBag 05</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="e"
+                name="e"
+                value={e}
+                placeholder={weight[4]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setE(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="f">YBag 06</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="f"
+                name="f"
+                value={f}
+                placeholder={weight[5]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setF(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="g">YBag 07</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="g"
+                name="g"
+                value={g}
+                placeholder={weight[6]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setG(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="h">YBag 08</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="h"
+                name="h"
+                value={h}
+                placeholder={weight[7]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setH(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="i">YBag 09</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="i"
+                name="i"
+                value={i}
+                placeholder={weight[8]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setI(Number(value));
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="j">YBag 10</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="j"
+                name="j"
+                value={j}
+                placeholder={weight[9]}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value) {
+                    setJ(Number(value));
+                  }
+                }}
+              />
+            </div>
           </div>
           <div>
-            <label htmlFor="b">YBag 02</label>
-            <input
-              type="number"
-              id="b"
-              name="b"
-              value={b}
-              placeholder={weight[1]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setB(Number(value));
-                }
-              }}
-            />
-          </div>
-          <label htmlFor="c">YBag 03</label>
-          <input
-            type="number"
-            id="c"
-            name="c"
-            value={c}
-            placeholder={weight[2]}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (value) {
-                setC(Number(value));
-              }
-            }}
-          />
-          <div>
-            <label htmlFor="d">YBag 04</label>
-            <input
-              type="number"
-              id="d"
-              name="d"
-              value={d}
-              placeholder={weight[3]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setD(Number(value));
-                }
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="e">YBag 05</label>
-            <input
-              type="number"
-              id="e"
-              name="e"
-              value={e}
-              placeholder={weight[4]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setE(Number(value));
-                }
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="f">YBag 06</label>
-            <input
-              type="number"
-              id="f"
-              name="f"
-              value={f}
-              placeholder={weight[5]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setF(Number(value));
-                }
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="g">YBag 07</label>
-            <input
-              type="number"
-              id="g"
-              name="g"
-              value={g}
-              placeholder={weight[6]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setG(Number(value));
-                }
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="h">YBag 08</label>
-            <input
-              type="number"
-              id="h"
-              name="h"
-              value={h}
-              placeholder={weight[7]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setH(Number(value));
-                }
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="i">YBag 09</label>
-            <input
-              type="number"
-              id="i"
-              name="i"
-              value={i}
-              placeholder={weight[8]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setI(Number(value));
-                }
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="j">YBag 10</label>
-            <input
-              type="number"
-              id="j"
-              name="j"
-              value={j}
-              placeholder={weight[9]}
-              onChange={(event) => {
-                const value = event.target.value;
-                if (value) {
-                  setJ(Number(value));
-                }
-              }}
-            />
-          </div>
-        </div>
-        <div>
-          <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>
-            FREE ALLOWANCE
-          </h2>
+            <h2>Franchise 32 kg</h2>
 
-          <div>
-            <label htmlFor="l">JBag 01</label>
-            <input
-              type="number"
-              id="l"
-              name="l"
-              value={l}
-              placeholder={freeAllowance[0]}
-              onChange={(event) => {
-                const value = event.target.value;
+            <div>
+              <label htmlFor="l">JBag 01</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="l"
+                name="l"
+                value={l}
+                placeholder={freeAllowance[0]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setL(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="m">JBag 02</label>
-            <input
-              type="number"
-              id="m"
-              name="m"
-              value={m}
-              placeholder={freeAllowance[1]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setL(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="m">JBag 02</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="m"
+                name="m"
+                value={m}
+                placeholder={freeAllowance[1]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setM(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="n">JBag 03</label>
-            <input
-              type="number"
-              id="n"
-              name="n"
-              value={n}
-              placeholder={freeAllowance[2]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setM(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="n">JBag 03</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="n"
+                name="n"
+                value={n}
+                placeholder={freeAllowance[2]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setN(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="o">JBag 04</label>
-            <input
-              type="number"
-              id="o"
-              name="o"
-              value={o}
-              placeholder={freeAllowance[3]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setN(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="o">JBag 04</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="o"
+                name="o"
+                value={o}
+                placeholder={freeAllowance[3]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setO(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="p">JBag 05</label>
-            <input
-              type="number"
-              id="p"
-              name="p"
-              value={p}
-              placeholder={freeAllowance[4]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setO(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="p">JBag 05</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="p"
+                name="p"
+                value={p}
+                placeholder={freeAllowance[4]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setP(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="q">JBag 06</label>
-            <input
-              type="number"
-              id="q"
-              name="q"
-              value={q}
-              placeholder={freeAllowance[5]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setP(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="q">JBag 06</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="q"
+                name="q"
+                value={q}
+                placeholder={freeAllowance[5]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setQ(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="r">JBag 07</label>
-            <input
-              type="number"
-              id="r"
-              name="r"
-              value={r}
-              placeholder={freeAllowance[6]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setQ(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="r">JBag 07</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="r"
+                name="r"
+                value={r}
+                placeholder={freeAllowance[6]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setR(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="s">JBag 08</label>
-            <input
-              type="number"
-              id="s"
-              name="s"
-              value={s}
-              placeholder={freeAllowance[7]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setR(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="s">JBag 08</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="s"
+                name="s"
+                value={s}
+                placeholder={freeAllowance[7]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setS(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="t">JBag 09</label>
-            <input
-              type="number"
-              id="t"
-              name="t"
-              value={t}
-              placeholder={freeAllowance[8]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setS(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="t">JBag 09</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="t"
+                name="t"
+                value={t}
+                placeholder={freeAllowance[8]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setT(Number(value));
-              }}
-            />
-          </div>
-          <div>
-            <label htmlFor="u">JBag 10</label>
-            <input
-              type="number"
-              id="u"
-              name="u"
-              value={u}
-              placeholder={freeAllowance[9]}
-              onChange={(event) => {
-                const value = event.target.value;
+                  setT(Number(value));
+                }}
+              />
+            </div>
+            <div>
+              <label htmlFor="u">JBag 10</label>
+              <input
+                type="number"
+                min="0"
+                max="32"
+                id="u"
+                name="u"
+                value={u}
+                placeholder={freeAllowance[9]}
+                onChange={(event) => {
+                  const value = event.target.value;
 
-                setU(Number(value));
-              }}
-            />
+                  setU(Number(value));
+                }}
+              />
+            </div>
           </div>
         </div>
         <div className="form-button-div">
           {isLoading ? (
             <main>
-              <p>Loading...</p>
+              <p>Chargement…</p>
             </main>
           ) : (
             <button type="submit" className="form-validation">
-              Submit
+              Recalculer
             </button>
           )}
         </div>

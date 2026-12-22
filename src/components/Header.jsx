@@ -8,11 +8,11 @@ const Header = ({ setUser, token, userType, setUserData }) => {
     <header>
       {userType === "User" ? (
         <Link to="/limited" className={token ? "active" : "hidden"}>
-          <img src={logo} alt="logo" />
+          <img src={logo} alt="Accueil BagPool" />
         </Link>
       ) : (
         <Link to="/" className={token ? "active" : "hidden"}>
-          <img src={logo} alt="logo" />
+          <img src={logo} alt="Accueil BagPool" />
         </Link>
       )}
 
@@ -26,33 +26,33 @@ const Header = ({ setUser, token, userType, setUserData }) => {
             }}
             className="button"
           >
-            Logout
+            Déconnexion
           </button>
           <NavLink to={"/excess/create"} className="button">
-            Create Pool
+            Nouveau calcul
           </NavLink>
           <NavLink to={"/limited"} className="button">
-            User Collections
+            Mes tickets
           </NavLink>
           <NavLink to={"/help"} className="button">
-            About this project
+            À propos
           </NavLink>
           {userType === "Admin" && (
             <Link to="/users" className={token ? "button" : "hidden"}>
-              Users
+              Utilisateurs
             </Link>
           )}
         </nav>
       ) : (
         <nav className="nav">
           <NavLink to={"/signup"} className="button">
-            Signup
+            Inscription
           </NavLink>
           <NavLink to={"/login"} className="button">
-            Login
+            Connexion
           </NavLink>
           <NavLink to={"/help"} className="button">
-            About this project
+            À propos
           </NavLink>
         </nav>
       )}

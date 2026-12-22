@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import DemoButton from "../components/DemoButton";
 
 const Login = ({ setUser, setUserData, url }) => {
   const [email, setEmail] = useState("");
@@ -32,7 +33,7 @@ const Login = ({ setUser, setUserData, url }) => {
           navigate("/limited");
         }
       } else {
-        alert("Une erreur est survenue, veuillez réssayer.");
+        alert("Une erreur est survenue, veuillez réessayer.");
       }
     } catch (error) {
       if (error.response?.status === 401 || error.response?.status === 400) {
@@ -53,7 +54,7 @@ const Login = ({ setUser, setUserData, url }) => {
       }}
       className="signup-container"
     >
-      <h2>Se connecter</h2>
+      <h1>Se connecter</h1>
       <form
         onSubmit={handleSubmit}
         className="signup-form"
@@ -61,8 +62,13 @@ const Login = ({ setUser, setUserData, url }) => {
           e.stopPropagation();
         }}
       >
-        <button className="cross" onClick={() => navigate("/")}>
-          X
+        <button
+          type="button"
+          className="cross"
+          aria-label="Fermer"
+          onClick={() => navigate("/")}
+        >
+          ✕
         </button>
         <input
           type="email"
@@ -71,18 +77,28 @@ const Login = ({ setUser, setUserData, url }) => {
             setErrorMessage("");
           }}
           placeholder="Email"
+          aria-label="Email"
+          autoComplete="email"
+          required
         />
         <input
           onChange={(event) => {
             setPassword(event.target.value);
           }}
-          placeholder="Password"
+          placeholder="Mot de passe"
+          aria-label="Mot de passe"
+          autoComplete="current-password"
+          required
           type="password"
         />
-        <span>{errorMessage}</span>
+        {errorMessage && (
+          <p className="form-error" role="alert">
+            {errorMessage}
+          </p>
+        )}
         {isLoading ? (
           <main>
-            <p>Loading...</p>
+            <p>Chargement…</p>
           </main>
         ) : (
           <button disabled={isLoading ? true : false} type="submit">
@@ -91,14 +107,19 @@ const Login = ({ setUser, setUserData, url }) => {
         )}
       </form>
       <Link
-        style={{ color: "inherit" }}
         to="/signup"
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        Pas encore de compte ? Inscris-toi !
+        Pas encore de compte ? Inscrivez-vous !
       </Link>
+      <DemoButton
+        url={url}
+        setUser={setUser}
+        setUserData={setUserData}
+        className="btn secondary"
+      />
     </div>
   );
 };

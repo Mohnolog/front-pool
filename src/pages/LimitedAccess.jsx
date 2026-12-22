@@ -1,9 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Card from "../components/Card";
+import Welcome from "../components/Welcome";
 
-const LimitedAccess = ({ token, url }) => {
+const LimitedAccess = ({ token, url, setUser, setUserData }) => {
   function refreshPage() {
     window.location.reload(false);
   }
@@ -29,7 +30,7 @@ const LimitedAccess = ({ token, url }) => {
           setData(response.data.collection);
           setCurrentUserId(response.data.currentUserId);
         } else {
-          alert("une erreur est survenue, veuillez réessayer.");
+          alert("Une erreur est survenue, veuillez réessayer.");
           navigate("/");
         }
       } catch (error) {
@@ -51,47 +52,35 @@ const LimitedAccess = ({ token, url }) => {
       });
 
       if (response.data) {
-        refreshPage();
         alert(response.data.message);
+        refreshPage();
       } else {
-        alert("Error");
+        alert("Une erreur est survenue, veuillez réessayer.");
       }
     } catch (error) {
       console.log("Data page - catch >", error.response);
     }
   };
 
+  const ownData = data.filter(
+    (folder) => currentUserId && folder.owner?._id === currentUserId
+  );
+
   return isLoading ? (
     <main>
-      <p>Loading...</p>
+      <p>Chargement…</p>
     </main>
   ) : token ? (
-    <div className="wrapper">
-      {data.map((folder) => {
-        return (
-          currentUserId &&
-          folder.owner?._id === currentUserId && (
-            <Card
-              key={folder._id}
-              folder={folder}
-              token={token}
-              removeData={removeData}
-              navigate={navigate}
-            />
-          )
-        );
-      })}
+    <div className="wrapper cards">
+      {ownData.length === 0 && (
+        <p className="empty">Vous n&apos;avez pas encore de ticket.</p>
+      )}
+      {ownData.map((folder) => (
+        <Card key={folder._id} folder={folder} removeData={removeData} />
+      ))}
     </div>
   ) : (
-    <div className="homeContainer">
-      <h2>To access data </h2>
-      <Link className="homeLinks" to={"/login"}>
-        Login Page
-      </Link>
-      <Link className="homeLinks" to={"/signup"}>
-        Sign Up Page
-      </Link>
-    </div>
+    <Welcome url={url} setUser={setUser} setUserData={setUserData} />
   );
 };
 

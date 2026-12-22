@@ -12,70 +12,52 @@ const User = ({ folder, isSelf, url, token, setUser, navigate }) => {
 
       if (isSelf) {
         if (response.data) {
-          refreshPage();
           alert(response.data.message);
           setUser(null);
           navigate("/");
           console.log("utilisateur auto supprimé");
         } else {
-          alert("Error");
+          alert("Une erreur est survenue, veuillez réessayer.");
         }
       } else {
         if (response.data) {
-          refreshPage();
           alert(response.data.message);
+          refreshPage();
           console.log("utilisateur tiers supprimé");
         } else {
-          alert("Error");
+          alert("Une erreur est survenue, veuillez réessayer.");
         }
       }
     } catch (error) {
+      alert(
+        error.response?.data?.message ||
+          "Une erreur est survenue, veuillez réessayer."
+      );
       console.log("User page - catch >", error.response);
     }
   };
   return (
-    <div>
-      <div className="user-container">
-        <div className="user">
-          {folder.account.avatar && (
-            <img
-              className="user-image"
-              src={folder.account.avatar.secure_url}
-              alt={folder.resource_type}
-            />
-          )}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              paddingTop: "30px",
-            }}
-          >
-            <span>{`${folder.account.username}`}</span>
-            <br />
-            <span>{folder.userType === "User" ? "Customer" : "Admin"}</span>
-          </div>
-        </div>
+    <div className="card">
+      <div className="user">
+        {folder.account.avatar && (
+          <img
+            className="user-image"
+            src={folder.account.avatar.secure_url}
+            alt=""
+          />
+        )}
+        <span>{folder.account.username}</span>
+        <span className="user-role">
+          {folder.userType === "User" ? "Utilisateur" : "Admin"}
+        </span>
       </div>
-      <div
-        style={{
-          position: "relative",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-around",
-          marginBottom: "10px",
-        }}
+      <button
+        type="button"
+        onClick={() => removeUser(folder._id)}
+        className="delete-button"
       >
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            removeUser(folder._id);
-          }}
-          className="cursor"
-        >
-          Delete User
-        </button>
-      </div>
+        Supprimer l&apos;utilisateur
+      </button>
     </div>
   );
 };

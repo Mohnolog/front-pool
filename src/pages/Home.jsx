@@ -1,9 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Card from "../components/Card";
+import Welcome from "../components/Welcome";
 
-const Home = ({ token, url }) => {
+const Home = ({ token, url, setUser, setUserData }) => {
   function refreshPage() {
     window.location.reload(false);
   }
@@ -26,7 +27,7 @@ const Home = ({ token, url }) => {
         if (response.data.collection) {
           setData(response.data.collection);
         } else {
-          alert("une erreur est survenue, veuillez réessayer.");
+          alert("Une erreur est survenue, veuillez réessayer.");
           navigate("/");
         }
       } catch (error) {
@@ -49,9 +50,10 @@ const Home = ({ token, url }) => {
       });
 
       if (response.data) {
-        refreshPage(), alert(response.data.message);
+        alert(response.data.message);
+        refreshPage();
       } else {
-        alert("Error");
+        alert("Une erreur est survenue, veuillez réessayer.");
       }
     } catch (error) {
       console.log("Home page - catch >", error.response);
@@ -60,10 +62,13 @@ const Home = ({ token, url }) => {
 
   return isLoading ? (
     <main>
-      <p>Loading...</p>
+      <p>Chargement…</p>
     </main>
   ) : token ? (
-    <div className="wrapper">
+    <div className="wrapper cards">
+      {data.length === 0 && (
+        <p className="empty">Aucun ticket pour le moment.</p>
+      )}
       {data.map((folder) => {
         return (
           <Card
@@ -77,15 +82,7 @@ const Home = ({ token, url }) => {
       })}
     </div>
   ) : (
-    <div className="homeContainer">
-      <h2>To access data </h2>
-      <Link className="homeLinks" to={"/login"}>
-        Login Page
-      </Link>
-      <Link className="homeLinks" to={"/signup"}>
-        Sign Up Page
-      </Link>
-    </div>
+    <Welcome url={url} setUser={setUser} setUserData={setUserData} />
   );
 };
 

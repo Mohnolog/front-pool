@@ -26,7 +26,7 @@ const GetAllUsers = ({ token, url, setUser }) => {
           setData(response.data.data);
           setCurrentUserId(response.data.currentUserId);
         } else {
-          alert("une erreur est survenue, veuillez réessayer.");
+          alert("Une erreur est survenue, veuillez réessayer.");
         }
         setIsLoading(false);
       } catch (error) {
@@ -42,11 +42,11 @@ const GetAllUsers = ({ token, url, setUser }) => {
 
   return isLoading ? (
     <main>
-      <p>Loading...</p>
+      <p>Chargement…</p>
     </main>
   ) : (
     token && (
-      <div className="wrapper">
+      <div className="wrapper cards">
         {data.map((folder) => {
           return (
             <User

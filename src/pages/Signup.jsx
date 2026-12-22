@@ -54,11 +54,11 @@ const Signup = ({ setUser, setUserData, url }) => {
           navigate("/limited");
         }
       } else {
-        alert("une erreur est survenue, veuillez réessayer.");
+        alert("Une erreur est survenue, veuillez réessayer.");
       }
     } catch (error) {
       setErrorMessage(error?.response?.data?.message || error.message);
-      console.log(error.response.data.message);
+      console.log(error.message);
     }
   };
 
@@ -69,7 +69,7 @@ const Signup = ({ setUser, setUserData, url }) => {
         navigate("/");
       }}
     >
-      <h2>S'inscrire</h2>
+      <h1>S&apos;inscrire</h1>
       <form
         onSubmit={handleSubmit}
         className="signup-form"
@@ -77,45 +77,48 @@ const Signup = ({ setUser, setUserData, url }) => {
           e.stopPropagation();
         }}
       >
-        <h2>Register As</h2>
-        <input
-          type="radio"
-          name="usertype"
-          value="User"
-          onChange={(e) => setUserType(e.target.value)}
-        />
-        <h2>User</h2>
-        <input
-          type="radio"
-          name="usertype"
-          value="Admin"
-          onChange={(e) => setUserType(e.target.value)}
-        />
-        <h2>Admin</h2>
-        {userType === "Admin" ? (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <label>
-              <h2>Secret Key</h2>
-            </label>
+        <div className="role-choice">
+          <span>Type de compte</span>
+          <label>
             <input
+              type="radio"
+              name="usertype"
+              value="User"
+              onChange={(e) => setUserType(e.target.value)}
+              required
+            />
+            Utilisateur
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="usertype"
+              value="Admin"
+              onChange={(e) => setUserType(e.target.value)}
+            />
+            Admin
+          </label>
+        </div>
+        {userType === "Admin" ? (
+          <div>
+            <label htmlFor="secretKey">Clé administrateur</label>
+            <input
+              id="secretKey"
               type="password"
-              placeholder="Secret Key"
+              placeholder="Clé administrateur"
               onChange={(e) => {
                 setSecretKey(e.target.value);
               }}
             />
           </div>
         ) : null}
-        <br />
-        <button className="cross" onClick={() => navigate("/")}>
-          X
+        <button
+          type="button"
+          className="cross"
+          aria-label="Fermer"
+          onClick={() => navigate("/")}
+        >
+          ✕
         </button>
         {/* {preview ? (
           <div className="dashed-preview-image">
@@ -148,8 +151,7 @@ const Signup = ({ setUser, setUserData, url }) => {
             </div>
           </div>
         )} */}
-        <br />
-        <label htmlFor="name">Your name :</label>
+        <label htmlFor="name">Nom</label>
         <input
           id="name"
           value={username}
@@ -157,10 +159,10 @@ const Signup = ({ setUser, setUserData, url }) => {
             setUsername(e.target.value);
           }}
           type="text"
-          placeholder="username"
+          placeholder="Nom"
           required
         />
-        <label htmlFor="email">Your email :</label>
+        <label htmlFor="email">Email</label>
         <input
           id="email"
           value={email}
@@ -172,60 +174,75 @@ const Signup = ({ setUser, setUserData, url }) => {
           placeholder="Email"
           required
         />
-        {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
-        <label htmlFor="password">Your Password :</label>
-        <input
-          id="password"
-          value={password}
-          onChange={(e) => {
-            setErrorPassword(false);
-            setPassword(e.target.value);
-          }}
-          className={`${errorPassword && "redBorder"}`}
-          type={showPassword ? "text" : "password"}
-          placeholder="Password"
-        />
-        <FontAwesomeIcon
-          icon="fa-solid fa-eye"
-          onClick={() => {
-            setShowPassword(!showPassword);
-          }}
-        />
-        <label htmlFor="confirm">Confirm your password :</label>
-        <input
-          id="confirm"
-          type={showConfirmPassword ? "text" : "password"}
-          // autocomplete="new-password"
-          placeholder="confirm password"
-          onChange={(event) => {
-            // setErrorPassword(false);
-            setConfirm(event.target.value);
-            if (password !== confirm) {
-              setErrorPassword(true);
-              // setErrorMessage("Vos mots de pass doivent être identiques");
-            } else {
+        {errorMessage && (
+          <p className="form-error" role="alert">
+            {errorMessage}
+          </p>
+        )}
+        <label htmlFor="password">Mot de passe</label>
+        <div className="password-field">
+          <input
+            id="password"
+            value={password}
+            onChange={(e) => {
               setErrorPassword(false);
-            }
-          }}
-          className={`${errorPassword && "redBorder"}`}
-          value={confirm}
-        />
-        <FontAwesomeIcon
-          icon="fa-solid fa-eye"
-          onClick={() => {
-            setShowConfirmPassword(!showConfirmPassword);
-          }}
-        />
+              setPassword(e.target.value);
+            }}
+            className={errorPassword ? "redBorder" : ""}
+            type={showPassword ? "text" : "password"}
+            placeholder="8 caractères minimum"
+          />
+          <button
+            type="button"
+            className="show-password"
+            aria-label="Afficher ou masquer le mot de passe"
+            onClick={() => {
+              setShowPassword(!showPassword);
+            }}
+          >
+            <FontAwesomeIcon icon="fa-solid fa-eye" />
+          </button>
+        </div>
+        <label htmlFor="confirm">Confirmer le mot de passe</label>
+        <div className="password-field">
+          <input
+            id="confirm"
+            type={showConfirmPassword ? "text" : "password"}
+            // autocomplete="new-password"
+            placeholder="Confirmer le mot de passe"
+            onChange={(event) => {
+              // setErrorPassword(false);
+              setConfirm(event.target.value);
+              if (password !== event.target.value) {
+                setErrorPassword(true);
+                // setErrorMessage("Vos mots de pass doivent être identiques");
+              } else {
+                setErrorPassword(false);
+              }
+            }}
+            className={errorPassword ? "redBorder" : ""}
+            value={confirm}
+          />
+          <button
+            type="button"
+            className="show-password"
+            aria-label="Afficher ou masquer le mot de passe"
+            onClick={() => {
+              setShowConfirmPassword(!showConfirmPassword);
+            }}
+          >
+            <FontAwesomeIcon icon="fa-solid fa-eye" />
+          </button>
+        </div>
         <button type="submit">S'inscrire</button>
       </form>
       <Link
-        style={{ color: "inherit" }}
         to="/login"
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        Tu as déjà un compte ? Connecte-toi !
+        Déjà un compte ? Connectez-vous !
       </Link>
     </div>
   );

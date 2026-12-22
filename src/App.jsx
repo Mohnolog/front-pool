@@ -7,6 +7,7 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import { faEye } from "@fortawesome/free-solid-svg-icons";
 library.add(faEye);
 
+import WakeScreen from "./components/WakeScreen";
 import Header from "./components/Header";
 import Home from "./pages/Home";
 import Signup from "./pages/Signup";
@@ -21,11 +22,17 @@ import UserDeleteSelf from "./pages/UserDeleteSelf";
 import Footer from "./components/Footer";
 import Help from "./pages/Help";
 
+const RETRY_DELAY = 3000;
+const MAX_WAIT = 120000;
+
 function App() {
   const url = import.meta.env.VITE_REACT_APP_BASE_URL;
 
   const [token, setToken] = useState(Cookies.get("token") || null);
   const [isLoading, setIsLoading] = useState(false);
+  // "waiting" : l'API démarre, "ready" : elle répond, "failed" : on abandonne
+  const [serverStatus, setServerStatus] = useState("waiting");
+  const [attempt, setAttempt] = useState(0);
   const [userType, setUserType] = useState(
     localStorage.getItem("userType") || ""
   );
@@ -49,19 +56,35 @@ function App() {
     }
   };
 
+  // Attend le réveil de l'API, en réessayant tant qu'elle est injoignable
   useEffect(() => {
-    const fetchData = async () => {
-      setIsLoading(true);
+    const controller = new AbortController();
+    const deadline = Date.now() + MAX_WAIT;
+    let timer;
+
+    const wakeServer = async () => {
       try {
-        const response = await axios.get(`${url}/`);
-        console.log(response.data);
+        await axios.get(`${url}/`, {
+          signal: controller.signal,
+          timeout: deadline - Date.now(),
+        });
+        setServerStatus("ready");
       } catch (error) {
-        console.log("SetUser - catch >>", error);
+        if (controller.signal.aborted) return;
+        if (Date.now() + RETRY_DELAY < deadline) {
+          timer = setTimeout(wakeServer, RETRY_DELAY);
+        } else {
+          setServerStatus("failed");
+        }
       }
-      setIsLoading(false);
     };
-    fetchData();
-  }, [url]);
+    wakeServer();
+
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [url, attempt]);
   // console.log(token);
 
   useEffect(() => {
@@ -75,10 +98,14 @@ function App() {
   }, []);
   // console.log(userType);
 
-  return isLoading ? (
-    <main>
-      <p>Loading...</p>
-    </main>
+  return serverStatus !== "ready" ? (
+    <WakeScreen
+      failed={serverStatus === "failed"}
+      onRetry={() => {
+        setServerStatus("waiting");
+        setAttempt((previous) => previous + 1);
+      }}
+    />
   ) : (
     <Router
       future={{
@@ -99,6 +126,7 @@ function App() {
             path="/"
             element={
               <Home
+                setUser={setUser}
                 isLoading={isLoading}
                 token={token}
                 setUserData={setUserData}
@@ -120,7 +148,13 @@ function App() {
           <Route
             path="/limited"
             element={
-              <LimitedAccess isLoading={isLoading} token={token} url={url} />
+              <LimitedAccess
+                setUser={setUser}
+                setUserData={setUserData}
+                isLoading={isLoading}
+                token={token}
+                url={url}
+              />
             }
           />
           <Route
@@ -185,7 +219,15 @@ function App() {
           />
           <Route
             path="/collection/:id"
-            element={<Collection token={token} userType={userType} url={url} />}
+            element={
+              <Collection
+                setUser={setUser}
+                setUserData={setUserData}
+                token={token}
+                userType={userType}
+                url={url}
+              />
+            }
           />
         </Routes>
       ) : (
@@ -193,7 +235,13 @@ function App() {
           <Route
             path="/limited"
             element={
-              <LimitedAccess isLoading={isLoading} token={token} url={url} />
+              <LimitedAccess
+                setUser={setUser}
+                setUserData={setUserData}
+                isLoading={isLoading}
+                token={token}
+                url={url}
+              />
             }
           />
           <Route
@@ -256,7 +304,15 @@ function App() {
           />
           <Route
             path="/collection/:id"
-            element={<Collection token={token} userType={userType} url={url} />}
+            element={
+              <Collection
+                setUser={setUser}
+                setUserData={setUserData}
+                token={token}
+                userType={userType}
+                url={url}
+              />
+            }
           />
         </Routes>
       )}

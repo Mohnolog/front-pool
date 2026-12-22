@@ -1,9 +1,11 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Update from "./Update";
+import CollectionDetails from "../components/CollectionDetails";
+import Welcome from "../components/Welcome";
 
-const Collection = ({ token, url, userType }) => {
+const Collection = ({ token, url, userType, setUser, setUserData }) => {
   const { id } = useParams();
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(token ? true : false);
@@ -34,46 +36,27 @@ const Collection = ({ token, url, userType }) => {
 
   return isLoading ? (
     <main>
-      <p>Loading...</p>
+      <p>Chargement…</p>
     </main>
+  ) : token && !data.collection ? (
+    <p className="empty">Ticket introuvable.</p>
   ) : token ? (
     <div className="wrapper">
-      {/* <Link to={`/excess/update/${data.collection._id}`}> */}
-      <div className="user-container">
-        <div className="user">
-          {data.collection.owner.account.avatar && (
-            <img
-              className="user-image"
-              src={data.collection.owner.account.avatar.secure_url}
-              alt={data.collection.owner.account.avatar.resource_type}
-            />
-          )}
-          <span>{data.collection.owner.account.username}</span>
-        </div>
-        <div>
-          {/* <img src={folder.product_image.secure_url} alt={folder.product_name} /> */}
-          <span>date: {data.collection.date}</span>
-          <p> weightExcess: {data.collection.weightExcess}</p>
-          <h1>price: {data.collection.price} €</h1>
-          <p> yBags: {data.collection.yBags}</p>
-          <div>
-            {data.collection.weight ? (
-              <div>
-                <span>weight: {`${data.collection.weight}`}</span>
-              </div>
-            ) : null}
-
-            <p> jBags: {data.collection.jBags}</p>
+      <div className="card summary">
+        {data.collection.owner && (
+          <div className="user">
+            {data.collection.owner.account.avatar && (
+              <img
+                className="user-image"
+                src={data.collection.owner.account.avatar.secure_url}
+                alt=""
+              />
+            )}
+            <span>{data.collection.owner.account.username}</span>
           </div>
-
-          {data.collection.freeAllowance ? (
-            <div>
-              <span>freeAllowance= {`${data.collection.freeAllowance}`}</span>
-            </div>
-          ) : null}
-        </div>
+        )}
+        <CollectionDetails collection={data.collection} />
       </div>
-      {/* </Link> */}
       <Update
         token={token}
         weight={data.collection.weight}
@@ -83,15 +66,7 @@ const Collection = ({ token, url, userType }) => {
       />
     </div>
   ) : (
-    <div className="homeContainer">
-      <h2>To access data: </h2>
-      <Link className="homeLinks" to={"/login"}>
-        Login Page
-      </Link>
-      <Link className="homeLinks" to={"/signup"}>
-        Signup Page
-      </Link>
-    </div>
+    <Welcome url={url} setUser={setUser} setUserData={setUserData} />
   );
 };
 

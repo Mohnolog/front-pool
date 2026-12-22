@@ -1,37 +1,23 @@
 const UserToDelete = ({ data, removeUser }) => {
   return (
-    <div>
-      <div className="user-container">
-        <div className="user">
-          {data.account.avatar && (
-            <img
-              className="user-image"
-              src={data.account.avatar.secure_url}
-              alt={data.product_name}
-            />
-          )}
-          <span>{data.account.username}</span>
-        </div>
+    <div className="card">
+      <div className="user">
+        {data.account.avatar && (
+          <img
+            className="user-image"
+            src={data.account.avatar.secure_url}
+            alt=""
+          />
+        )}
+        <span>{data.account.username}</span>
       </div>
-      <div
-        style={{
-          position: "relative",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-around",
-          marginBottom: "10px",
-        }}
+      <button
+        type="button"
+        onClick={() => removeUser(data._id)}
+        className="delete-button"
       >
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            removeUser(data._id);
-          }}
-          className="cursor"
-        >
-          Delete User
-        </button>
-      </div>
+        Supprimer le compte
+      </button>
     </div>
   );
 };

@@ -81,13 +81,14 @@ const Create = ({ token, userType, url }) => {
       } else {
         alert("Une erreur est survenue, veuillez réessayer");
       }
-      setIsLoading(false);
     } catch (error) {
       alert(
         error?.response?.data?.message ||
           "Une erreur est survenue, veuillez réessayer"
       );
       console.log(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -102,33 +103,28 @@ const Create = ({ token, userType, url }) => {
         }
       }}
     >
-      <h2>Enter weight</h2>
+      <h1 className="bags-title">Poids des bagages</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="signup-form"
+        className="signup-form bags-form"
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            // gap: "30px",
-            // margin: "10px",
-            width: "100%",
-          }}
-        >
-          <div style={{ flex: "1" }}>
-            <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>WEIGHT</h2>
+        <div className="bags-grid">
+          <div>
+            <h2>Franchise 23 kg</h2>
             <div>
               <label htmlFor="a">YBag 1</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="a"
                 name="a"
                 value={a}
-                placeholder="a"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setA(Number(value));
@@ -139,10 +135,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="b">YBag 2</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="b"
                 name="b"
                 value={b}
-                placeholder="b"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setB(Number(value));
@@ -152,10 +150,12 @@ const Create = ({ token, userType, url }) => {
             <label htmlFor="c">YBag 3</label>
             <input
               type="number"
+              min="0"
+              max="32"
               id="c"
               name="c"
               value={c}
-              placeholder="c"
+              placeholder="kg"
               onChange={(event) => {
                 const value = event.target.value;
                 setC(Number(value));
@@ -165,10 +165,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="d">YBag 4</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="d"
                 name="d"
                 value={d}
-                placeholder="d"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setD(Number(value));
@@ -179,10 +181,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="e">YBag 5</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="e"
                 name="e"
                 value={e}
-                placeholder="e"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setE(Number(value));
@@ -193,10 +197,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="f">YBag 6</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="f"
                 name="f"
                 value={f}
-                placeholder="f"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setF(Number(value));
@@ -207,10 +213,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="g">YBag 7</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="g"
                 name="g"
                 value={g}
-                placeholder="g"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setG(Number(value));
@@ -221,10 +229,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="h">YBag 8</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="h"
                 name="h"
                 value={h}
-                placeholder="h"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setH(Number(value));
@@ -235,10 +245,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="i">YBag 9</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="i"
                 name="i"
                 value={i}
-                placeholder="i"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setI(Number(value));
@@ -249,10 +261,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="j">YBag 10</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="j"
                 name="j"
                 value={j}
-                placeholder="j"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setJ(Number(value));
@@ -260,19 +274,19 @@ const Create = ({ token, userType, url }) => {
               />
             </div>
           </div>
-          <div style={{ flex: "1" }}>
-            <h2 style={{ fontWeight: "bold", marginBottom: "10px" }}>
-              FREE ALLOWANCE
-            </h2>
+          <div>
+            <h2>Franchise 32 kg</h2>
 
             <div>
               <label htmlFor="l">JBag 1</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="l"
                 name="l"
                 value={l}
-                placeholder="l"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setL(Number(value));
@@ -283,10 +297,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="m">JBag 2</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="m"
                 name="m"
                 value={m}
-                placeholder="m"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setM(Number(value));
@@ -297,10 +313,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="n">JBag 3</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="n"
                 name="n"
                 value={n}
-                placeholder="n"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setN(Number(value));
@@ -311,10 +329,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="o">JBag 4</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="o"
                 name="o"
                 value={o}
-                placeholder="o"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setO(Number(value));
@@ -325,10 +345,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="p">JBag 5</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="p"
                 name="p"
                 value={p}
-                placeholder="p"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setP(Number(value));
@@ -339,10 +361,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="q">JBag 6</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="q"
                 name="q"
                 value={q}
-                placeholder="q"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setQ(Number(value));
@@ -353,10 +377,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="r">JBag 7</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="r"
                 name="r"
                 value={r}
-                placeholder="r"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setR(Number(value));
@@ -367,10 +393,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="s">JBag 8</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="s"
                 name="s"
                 value={s}
-                placeholder="s"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setS(Number(value));
@@ -381,10 +409,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="t">JBag 9</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="t"
                 name="t"
                 value={t}
-                placeholder="t"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setT(Number(value));
@@ -395,10 +425,12 @@ const Create = ({ token, userType, url }) => {
               <label htmlFor="u">JBag 10</label>
               <input
                 type="number"
+                min="0"
+                max="32"
                 id="u"
                 name="u"
                 value={u}
-                placeholder="u"
+                placeholder="kg"
                 onChange={(event) => {
                   const value = event.target.value;
                   setU(Number(value));
@@ -410,11 +442,11 @@ const Create = ({ token, userType, url }) => {
         <div className="form-button-div">
           {isLoading ? (
             <main>
-              <p>Loading...</p>
+              <p>Chargement…</p>
             </main>
           ) : (
             <button type="submit" className="form-validation">
-              Submit
+              Calculer
             </button>
           )}
         </div>

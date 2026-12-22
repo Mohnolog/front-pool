@@ -2,7 +2,7 @@
 
 Application web née sur le terrain, à l'escale Air France de Paris-CDG : elle calcule en quelques secondes l'excédent de poids et le montant à facturer quand un passager voyage avec plusieurs bagages en soute. Elle a été présentée au service Vente d'Air France en mars 2025.
 
-**Démo :** https://front-pool.netlify.app/ (créer un compte)
+**Démo :** https://front-pool.netlify.app/ (bouton « Essayer la démo », sans inscription)
 **API :** [Mohnolog/pool-back](https://github.com/Mohnolog/pool-back)
 
 ## Le besoin
@@ -14,6 +14,7 @@ Au comptoir, le calcul d'un excédent sur plusieurs bagages se fait souvent à l
 - Saisie des poids de 1 à 10 bagages en cabine économique (YBag) et de 1 à 10 bagages avec une franchise plus élevée (JBag)
 - Calcul automatique de l'excédent de poids et du prix correspondant, avec tolérance d'1 kg sur la franchise
 - Historique des calculs : consultation, modification et suppression d'un ticket
+- Compte de démonstration accessible en un clic, avec des tickets d'exemple
 - Comptes utilisateurs avec deux rôles (Utilisateur, Admin) : un administrateur voit tous les tickets et gère les comptes
 - Inscription avec photo de profil (hébergée sur Cloudinary)
 

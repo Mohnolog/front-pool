@@ -1,41 +1,84 @@
-const Help = ({ isLoading }) => {
-  return isLoading ? (
-    <main>
-      <p>Loading...</p>
-    </main>
-  ) : (
-    <div>
-      <p style={{ marginBottom: "20px" }}>
-        Kindly note that this application is currently under development and is
-        not yet ready for official use. It has been created to gather valuable
-        feedback from professionals, which will be instrumental in refining and
-        making it fully operational in the future. We appreciate your
-        understanding and input.
+const Help = () => {
+  return (
+    <div className="wrapper help">
+      <h1>À propos de BagPool</h1>
+      <p>
+        BagPool calcule en quelques secondes l&apos;excédent de poids et le
+        montant à facturer quand un passager voyage avec plusieurs bagages en
+        soute.
       </p>
-      <br />
-      <hr />
 
-      <p style={{ marginBottom: "20px", marginTop: "20px" }}>
-        Before proceeding, please verify if a passenger with a 32kg allowance
-        can allocate their spare weight to passengers with a 23kg allowance. If
-        this condition is met, click on 'Create Pool' to access the excess
-        weight calculation page. Enter the weight of bags to be checked in, from
-        YBag 1 to YBag 10 (ranging from 1kg to 32kg). On the same page, if
-        applicable, enter the weight of bags from JBag 1 to JBag 10 (also
-        ranging from 1kg to 32kg). If JBags are available and weigh less than
-        32kg, they can help reduce the excess weight for YBags. Once completed,
-        click 'Submit' to view the relevant pricing details.
+      <section>
+        <h2>Le besoin</h2>
+        <p>
+          Je suis agent d&apos;escale à Paris-CDG et développeur full stack. Au
+          comptoir, le calcul d&apos;un excédent sur plusieurs bagages se fait
+          souvent à la main : poids de chaque bagage, franchise selon la cabine,
+          tolérance, tranches de prix. C&apos;est lent quand la file
+          d&apos;attente s&apos;allonge, et source d&apos;erreurs.
+        </p>
+      </section>
+
+      <section>
+        <h2>La solution</h2>
+        <p>
+          L&apos;agent saisit seulement les poids, l&apos;application fait le
+          reste. J&apos;ai présenté BagPool au service Vente d&apos;Air France
+          en mars 2025.
+        </p>
+      </section>
+
+      <section>
+        <h2>Comment l&apos;utiliser</h2>
+        <ol>
+          <li>Ouvrez « Nouveau calcul ».</li>
+          <li>
+            Saisissez le poids de chaque bagage : colonne YBag pour une
+            franchise de 23 kg, colonne JBag pour une franchise de 32 kg.
+          </li>
+          <li>
+            Cliquez sur « Calculer » : l&apos;excédent et le prix
+            s&apos;affichent, et le calcul est enregistré dans « Mes tickets ».
+          </li>
+        </ol>
+        <ul>
+          <li>Un bagage ne peut pas dépasser 32 kg.</li>
+          <li>Tolérance de 1 kg : un YBag de 24 kg est compté 23 kg.</li>
+          <li>
+            Un seul YBag est gratuit : BagPool s&apos;adresse aux passagers dont
+            la franchise couvre au moins deux bagages, soit 46 kg.
+          </li>
+          <li>
+            Le poids non utilisé d&apos;un JBag réduit l&apos;excédent des
+            YBags.
+          </li>
+        </ul>
+        <p>Pour corriger un poids, ouvrez le ticket et modifiez-le.</p>
+      </section>
+
+      <section>
+        <h2>La technique</h2>
+        <p>
+          Interface en React, API Node.js et Express, base de données MongoDB.
+          Les droits des deux rôles, utilisateur et administrateur, sont
+          vérifiés par le serveur.
+        </p>
+        <p>
+          Code source :{" "}
+          <a href="https://github.com/Mohnolog/front-pool">front-end</a> et{" "}
+          <a href="https://github.com/Mohnolog/pool-back">back-end</a>. Me
+          contacter :{" "}
+          <a href="https://www.linkedin.com/in/mohamed-z-10336a174/">
+            LinkedIn
+          </a>
+          .
+        </p>
+      </section>
+
+      <p className="note">
+        Cette version est une démonstration, pas un outil officiel d&apos;Air
+        France. Les montants affichés sont donnés à titre d&apos;exemple.
       </p>
-      <br />
-      <hr />
-      <p style={{ marginTop: "20px" }}>
-        To update the collection details, please click the link to access the
-        "update" page. Once on the page, re-enter the displayed weight that you
-        wish to modify, then click 'Submit'. After submitting, kindly review the
-        updated pricing details.
-      </p>
-      <br />
-      <hr />
     </div>
   );
 };
