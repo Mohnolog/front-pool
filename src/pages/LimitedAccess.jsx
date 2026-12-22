@@ -10,6 +10,7 @@ const LimitedAccess = ({ token, url }) => {
   const navigate = useNavigate();
 
   const [data, setData] = useState([]);
+  const [currentUserId, setCurrentUserId] = useState(null);
   const [isLoading, setIsLoading] = useState(token ? true : false);
 
   useEffect(() => {
@@ -26,12 +27,13 @@ const LimitedAccess = ({ token, url }) => {
 
         if (response.data.collection) {
           setData(response.data.collection);
+          setCurrentUserId(response.data.currentUserId);
         } else {
           alert("une erreur est survenue, veuillez réessayer.");
           navigate("/");
         }
       } catch (error) {
-        if (error.response.status === 401 || error.response.status === 400) {
+        if (error.response?.status === 401 || error.response?.status === 400) {
           console.log("catch >>", error.response);
         }
         console.log(error.message);
@@ -44,7 +46,9 @@ const LimitedAccess = ({ token, url }) => {
 
   const removeData = async (id) => {
     try {
-      const response = await axios.delete(`${url}/excess/delete/${id}`);
+      const response = await axios.delete(`${url}/excess/delete/${id}`, {
+        headers: { Authorization: "Bearer " + token },
+      });
 
       if (response.data) {
         refreshPage();
@@ -65,7 +69,8 @@ const LimitedAccess = ({ token, url }) => {
     <div className="wrapper">
       {data.map((folder) => {
         return (
-          token === folder.owner.token && (
+          currentUserId &&
+          folder.owner?._id === currentUserId && (
             <Card
               key={folder._id}
               folder={folder}

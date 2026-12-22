@@ -22,40 +22,39 @@ const Signup = ({ setUser, setUserData, url }) => {
 
   const handleSubmit = async (e) => {
     try {
-      if (userType === "Admin" && secretKey !== "Show") {
-        e.preventDefault();
-        alert("Invalid Admin");
-      } else {
-        e.preventDefault();
-        const formData = new FormData();
-        // formData.append("avatar", file);
-        formData.append("email", email);
-        formData.append("username", username);
-        formData.append("password", password);
-        formData.append("confirm", confirm);
-        formData.append("userType", userType);
+      e.preventDefault();
+      const formData = new FormData();
+      // formData.append("avatar", file);
+      formData.append("email", email);
+      formData.append("username", username);
+      formData.append("password", password);
+      formData.append("confirm", confirm);
+      formData.append("userType", userType);
+      // La clé est vérifiée par le serveur
+      if (userType === "Admin") {
+        formData.append("secretKey", secretKey);
+      }
 
-        const response = await axios.post(`${url}/user/signup`, formData, {
-          headers: {
-            // send formData with axios make this headers EXPLICIT !
-            "Content-Type": "multipart/form-data",
-          },
-        });
+      const response = await axios.post(`${url}/user/signup`, formData, {
+        headers: {
+          // send formData with axios make this headers EXPLICIT !
+          "Content-Type": "multipart/form-data",
+        },
+      });
 
-        if (response.data) {
-          setUser(response.data.token);
-          localStorage.setItem("userType", response.data.userType);
-          setUserData(response.data.userType);
-          // console.log(response.data.userType);
+      if (response.data) {
+        setUser(response.data.token);
+        localStorage.setItem("userType", response.data.userType);
+        setUserData(response.data.userType);
+        // console.log(response.data.userType);
 
-          if (response.data.userType === "Admin") {
-            navigate("/");
-          } else {
-            navigate("/limited");
-          }
+        if (response.data.userType === "Admin") {
+          navigate("/");
         } else {
-          alert("une erreur est survenue, veuillez réessayer.");
+          navigate("/limited");
         }
+      } else {
+        alert("une erreur est survenue, veuillez réessayer.");
       }
     } catch (error) {
       setErrorMessage(error?.response?.data?.message || error.message);

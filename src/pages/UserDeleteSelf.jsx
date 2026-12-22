@@ -13,6 +13,7 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
   const navigate = useNavigate();
 
   const [data, setData] = useState([]);
+  const [currentUserId, setCurrentUserId] = useState(null);
   const [isLoading, setIsLoading] = useState(token ? true : false);
 
   useEffect(() => {
@@ -29,11 +30,12 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
 
         if (response.data) {
           setData(response.data.data);
+          setCurrentUserId(response.data.currentUserId);
         } else {
           alert("une erreur est survenue, veuillez réessayer.");
         }
       } catch (error) {
-        if (error.response.status === 401 || error.response.status === 400) {
+        if (error.response?.status === 401 || error.response?.status === 400) {
           console.log("catch >>", error.response);
         }
         console.log(error.message);
@@ -46,7 +48,9 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
 
   const removeUser = async (id) => {
     try {
-      const response = await axios.delete(`${url}/user/delete/${id}`);
+      const response = await axios.delete(`${url}/user/delete/${id}`, {
+        headers: { Authorization: "Bearer " + token },
+      });
 
       if (response.data) {
         refreshPage();
@@ -65,7 +69,7 @@ const UserDeleteSelf = ({ token, url, setUser, userType }) => {
     <main>
       <p>Loading...</p>
     </main>
-  ) : userType === "Admin" || token === data.token ? (
+  ) : data?._id && (userType === "Admin" || data._id === currentUserId) ? (
     <div className="wrapper">
       <UserToDelete
         token={token}

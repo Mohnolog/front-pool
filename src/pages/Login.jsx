@@ -34,12 +34,15 @@ const Login = ({ setUser, setUserData, url }) => {
       } else {
         alert("Une erreur est survenue, veuillez réssayer.");
       }
-      setIsLoading(false);
     } catch (error) {
-      if (error.response.status === 401 || error.response.status === 400) {
+      if (error.response?.status === 401 || error.response?.status === 400) {
         setErrorMessage("Mauvais email et/ou mot de passe");
+      } else {
+        setErrorMessage("Serveur indisponible, veuillez réessayer.");
       }
       console.log(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 

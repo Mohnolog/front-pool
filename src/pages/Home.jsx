@@ -30,7 +30,7 @@ const Home = ({ token, url }) => {
           navigate("/");
         }
       } catch (error) {
-        if (error.response.status === 401 || error.response.status === 400) {
+        if (error.response?.status === 401 || error.response?.status === 400) {
           console.log("catch >>", error.response);
         }
         console.log(error.message);
@@ -44,7 +44,9 @@ const Home = ({ token, url }) => {
 
   const removeData = async (id) => {
     try {
-      const response = await axios.delete(`${url}/excess/delete/${id}`);
+      const response = await axios.delete(`${url}/excess/delete/${id}`, {
+        headers: { Authorization: "Bearer " + token },
+      });
 
       if (response.data) {
         refreshPage(), alert(response.data.message);

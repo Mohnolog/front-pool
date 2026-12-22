@@ -1,14 +1,16 @@
 import axios from "axios";
 
-const User = ({ folder, url, token, setUser, navigate }) => {
+const User = ({ folder, isSelf, url, token, setUser, navigate }) => {
   function refreshPage() {
     window.location.reload(false);
   }
   const removeUser = async (id) => {
     try {
-      const response = await axios.delete(`${url}/user/delete/${id}`);
+      const response = await axios.delete(`${url}/user/delete/${id}`, {
+        headers: { Authorization: "Bearer " + token },
+      });
 
-      if (token === folder.token) {
+      if (isSelf) {
         if (response.data) {
           refreshPage();
           alert(response.data.message);

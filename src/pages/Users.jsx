@@ -7,6 +7,7 @@ const GetAllUsers = ({ token, url, setUser }) => {
   const navigate = useNavigate();
 
   const [data, setData] = useState([]);
+  const [currentUserId, setCurrentUserId] = useState(null);
   const [isLoading, setIsLoading] = useState(token ? true : false);
 
   useEffect(() => {
@@ -23,12 +24,13 @@ const GetAllUsers = ({ token, url, setUser }) => {
 
         if (response.data.data) {
           setData(response.data.data);
+          setCurrentUserId(response.data.currentUserId);
         } else {
           alert("une erreur est survenue, veuillez réessayer.");
         }
         setIsLoading(false);
       } catch (error) {
-        if (error.response.status === 401 || error.response.status === 400) {
+        if (error.response?.status === 401 || error.response?.status === 400) {
           console.log("catch >>", error.response);
         }
         console.log(error.message);
@@ -51,6 +53,7 @@ const GetAllUsers = ({ token, url, setUser }) => {
               url={url}
               key={folder._id}
               folder={folder}
+              isSelf={folder._id === currentUserId}
               token={token}
               // removeUser={removeUser}
               navigate={navigate}
