@@ -22,7 +22,7 @@ const Signup = ({ setUser, setUserData, url }) => {
 
   const handleSubmit = async (e) => {
     try {
-      if (userType === "Admin" && secretKey !== "Moadano761614") {
+      if (userType === "Admin" && secretKey !== "Show") {
         e.preventDefault();
         alert("Invalid Admin");
       } else {
