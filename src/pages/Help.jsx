@@ -74,12 +74,6 @@ const Help = () => {
           .
         </p>
       </section>
-
-      <p className="note">
-        Cette version est une démonstration, pas un outil officiel d&apos;une
-        grande compagnie aérienne française. Les montants affichés sont donnés
-        à titre d&apos;exemple.
-      </p>
     </div>
   );
 };

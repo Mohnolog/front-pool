@@ -204,11 +204,6 @@ header .button.active {
   padding-left: 22px;
   list-style: disc;
 }
-.help .note {
-  padding: 12px 16px;
-  border-radius: 8px;
-  background-color: var(--accent-soft);
-}
 
 /* USERS AND COLLECTIONS ********************* */
 .user {
