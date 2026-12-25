@@ -1,6 +1,6 @@
 # BagPool – calcul des excédents bagages (front-end)
 
-Application web née sur le terrain, à l'escale Air France de Paris-CDG : elle calcule en quelques secondes l'excédent de poids et le montant à facturer quand un passager voyage avec plusieurs bagages en soute. Elle a été présentée au service Vente d'Air France en mars 2025.
+Application web née sur le terrain, à l'escale d'une grande compagnie aérienne française à Paris-CDG : elle calcule en quelques secondes l'excédent de poids et le montant à facturer quand un passager voyage avec plusieurs bagages en soute. Elle a été présentée au service Vente d'une grande compagnie aérienne française en mars 2025.
 
 **Démo :** https://front-pool.netlify.app/ (bouton « Essayer la démo », sans inscription)
 **API :** [Mohnolog/pool-back](https://github.com/Mohnolog/pool-back)
