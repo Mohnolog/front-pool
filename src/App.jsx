@@ -1,6 +1,11 @@
 import "./App.css";
 import { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 import Cookies from "js-cookie";
 import axios from "axios";
 import { library } from "@fortawesome/fontawesome-svg-core";
@@ -120,11 +125,13 @@ function App() {
         userType={userType}
       />
 
-      {userType === "Admin" || !userType ? (
-        <Routes>
-          <Route
-            path="/"
-            element={
+      <Routes>
+        <Route
+          path="/"
+          element={
+            userType === "User" ? (
+              <Navigate to="/limited" replace />
+            ) : (
               <Home
                 setUser={setUser}
                 isLoading={isLoading}
@@ -132,31 +139,33 @@ function App() {
                 setUserData={setUserData}
                 url={url}
               />
-            }
-          />
-          <Route
-            path="/help"
-            element={
-              <Help
-                isLoading={isLoading}
-                token={token}
-                setUserData={setUserData}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/limited"
-            element={
-              <LimitedAccess
-                setUser={setUser}
-                setUserData={setUserData}
-                isLoading={isLoading}
-                token={token}
-                url={url}
-              />
-            }
-          />
+            )
+          }
+        />
+        <Route
+          path="/help"
+          element={
+            <Help
+              isLoading={isLoading}
+              token={token}
+              setUserData={setUserData}
+              url={url}
+            />
+          }
+        />
+        <Route
+          path="/limited"
+          element={
+            <LimitedAccess
+              setUser={setUser}
+              setUserData={setUserData}
+              isLoading={isLoading}
+              token={token}
+              url={url}
+            />
+          }
+        />
+        {userType === "Admin" && (
           <Route
             path="/users"
             element={
@@ -170,152 +179,73 @@ function App() {
               />
             }
           />
-          <Route
-            path="/user/:id"
-            element={
-              <UserDeleteSelf
-                isLoading={isLoading}
-                token={token}
-                setUserData={setUserData}
-                userType={userType}
-                setUser={setUser}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/signup"
-            element={
-              <Signup
-                setUser={setUser}
-                isLoading={isLoading}
-                setIsLoading={setIsLoading}
-                setUserData={setUserData}
-                userType={userType}
-                setUserType={setUserType}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <Login
-                setUser={setUser}
-                setUserData={setUserData}
-                userType={userType}
-                setUsertype={setUserType}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/excess/create"
-            element={<Create token={token} userType={userType} url={url} />}
-          />
-          <Route
-            path="/excess/update/:id"
-            element={<Update token={token} userType={userType} url={url} />}
-          />
-          <Route
-            path="/collection/:id"
-            element={
-              <Collection
-                setUser={setUser}
-                setUserData={setUserData}
-                token={token}
-                userType={userType}
-                url={url}
-              />
-            }
-          />
-        </Routes>
-      ) : (
-        <Routes>
-          <Route
-            path="/limited"
-            element={
-              <LimitedAccess
-                setUser={setUser}
-                setUserData={setUserData}
-                isLoading={isLoading}
-                token={token}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/help"
-            element={
-              <Help
-                isLoading={isLoading}
-                token={token}
-                setUserData={setUserData}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/user/:id"
-            element={
-              <UserDeleteSelf
-                isLoading={isLoading}
-                token={token}
-                setUserData={setUserData}
-                userType={userType}
-                setUser={setUser}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/signup"
-            element={
-              <Signup
-                setUser={setUser}
-                isLoading={isLoading}
-                setIsLoading={setIsLoading}
-                setUserData={setUserData}
-                userType={userType}
-                setUserType={setUserType}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <Login
-                setUser={setUser}
-                setUserData={setUserData}
-                userType={userType}
-                setUsertype={setUserType}
-                url={url}
-              />
-            }
-          />
-          <Route
-            path="/excess/create"
-            element={<Create token={token} userType={userType} url={url} />}
-          />
-          <Route
-            path="/excess/update/:id"
-            element={<Update token={token} userType={userType} url={url} />}
-          />
-          <Route
-            path="/collection/:id"
-            element={
-              <Collection
-                setUser={setUser}
-                setUserData={setUserData}
-                token={token}
-                userType={userType}
-                url={url}
-              />
-            }
-          />
-        </Routes>
-      )}
+        )}
+        <Route
+          path="/user/:id"
+          element={
+            <UserDeleteSelf
+              isLoading={isLoading}
+              token={token}
+              setUserData={setUserData}
+              userType={userType}
+              setUser={setUser}
+              url={url}
+            />
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <Signup
+              setUser={setUser}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+              setUserData={setUserData}
+              userType={userType}
+              setUserType={setUserType}
+              url={url}
+            />
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <Login
+              setUser={setUser}
+              setUserData={setUserData}
+              userType={userType}
+              setUsertype={setUserType}
+              url={url}
+            />
+          }
+        />
+        <Route
+          path="/excess/create"
+          element={<Create token={token} userType={userType} url={url} />}
+        />
+        <Route
+          path="/excess/update/:id"
+          element={<Update token={token} userType={userType} url={url} />}
+        />
+        <Route
+          path="/collection/:id"
+          element={
+            <Collection
+              setUser={setUser}
+              setUserData={setUserData}
+              token={token}
+              userType={userType}
+              url={url}
+            />
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <Navigate to={userType === "User" ? "/limited" : "/"} replace />
+          }
+        />
+      </Routes>
       <Footer isLoading={isLoading} token={token} />
     </Router>
   );
